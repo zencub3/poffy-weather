@@ -35,4 +35,16 @@ return [
         ],
     ],
 
+    'psgc' => [
+    'base_url' => env(
+        'PSGC_BASE_URL',
+        'https://psgc.cloud/api'
+    ),
+    'province_code' => env(
+        'PSGC_PROVINCE_CODE',
+        '0201500000'
+    ),
+    'timeout' => 15,
+],
+
 ];
