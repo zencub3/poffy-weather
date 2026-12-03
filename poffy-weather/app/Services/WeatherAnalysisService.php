@@ -2,13 +2,14 @@
 
 namespace App\Services;
 
+use App\Exceptions\NoHistoricalWeather;
 use App\Models\Location;
-use RuntimeException;
 
 class WeatherAnalysisService
 {
-    private const START_DATE = '2021-01-01';
-    private const END_DATE = '2025-12-31';
+    public const START_DATE = '2021-01-01';
+
+    public const END_DATE = '2025-12-31';
 
     public function analyze(Location $location): array
     {
@@ -21,7 +22,7 @@ class WeatherAnalysisService
         $totalDays = (clone $query)->count();
 
         if ($totalDays === 0) {
-            throw new RuntimeException(
+            throw new NoHistoricalWeather(
                 'No historical weather data available.'
             );
         }

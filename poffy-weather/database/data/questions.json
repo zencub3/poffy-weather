@@ -8,11 +8,24 @@
         "explanation": "The student should stop the activity, move to a cooler place, inform a responsible adult, and receive appropriate assistance.",
         "source_url": null,
         "is_active": false,
+        "is_dynamic": false,
         "choices": [
-            {"choice_text": "Stop the activity and seek assistance in a cooler area.", "is_correct": true},
-            {"choice_text": "Continue the activity after a short standing break.", "is_correct": false},
-            {"choice_text": "Wait until the activity ends before reporting the symptoms.", "is_correct": false},
-            {"choice_text": "Remain outdoors while monitoring the symptoms.", "is_correct": false}
+            {
+                "choice_text": "Stop the activity and seek assistance in a cooler area.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Continue the activity after a short standing break.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Wait until the activity ends before reporting the symptoms.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Remain outdoors while monitoring the symptoms.",
+                "is_correct": false
+            }
         ]
     },
     {
@@ -23,11 +36,24 @@
         "explanation": "Adjusting activity schedules, providing shade and drinking water, and allowing rest breaks reduce exposure to excessive heat.",
         "source_url": null,
         "is_active": false,
+        "is_dynamic": false,
         "choices": [
-            {"choice_text": "Move activities to cooler hours and provide shaded rest areas and water.", "is_correct": true},
-            {"choice_text": "Keep the schedule but shorten the opening ceremony.", "is_correct": false},
-            {"choice_text": "Provide drinking water only after activities finish.", "is_correct": false},
-            {"choice_text": "Reduce attendance without changing activity conditions.", "is_correct": false}
+            {
+                "choice_text": "Move activities to cooler hours and provide shaded rest areas and water.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Keep the schedule but shorten the opening ceremony.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Provide drinking water only after activities finish.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Reduce attendance without changing activity conditions.",
+                "is_correct": false
+            }
         ]
     },
     {
@@ -38,11 +64,24 @@
         "explanation": "Higher humidity can reduce the effectiveness of evaporative cooling. Air temperature alone does not fully describe heat stress.",
         "source_url": null,
         "is_active": false,
+        "is_dynamic": false,
         "choices": [
-            {"choice_text": "Consider humidity, heat index guidance, and local conditions when planning activities.", "is_correct": true},
-            {"choice_text": "Treat both locations as having identical heat-related risks.", "is_correct": false},
-            {"choice_text": "Use air temperature as the only basis for safety decisions.", "is_correct": false},
-            {"choice_text": "Assess the risk using the previous day's temperature alone.", "is_correct": false}
+            {
+                "choice_text": "Consider humidity, heat index guidance, and local conditions when planning activities.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Treat both locations as having identical heat-related risks.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Use air temperature as the only basis for safety decisions.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Assess the risk using the previous day's temperature alone.",
+                "is_correct": false
+            }
         ]
     },
     {
@@ -53,11 +92,24 @@
         "explanation": "Avoid entering floodwater and seek an alternative safe route or assistance from responsible adults and local authorities.",
         "source_url": null,
         "is_active": false,
+        "is_dynamic": false,
         "choices": [
-            {"choice_text": "Avoid the flooded route and seek a verified safe alternative.", "is_correct": true},
-            {"choice_text": "Cross because the route is familiar.", "is_correct": false},
-            {"choice_text": "Follow other pedestrians without checking conditions.", "is_correct": false},
-            {"choice_text": "Assume the water is shallow because the road is usually flat.", "is_correct": false}
+            {
+                "choice_text": "Avoid the flooded route and seek a verified safe alternative.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Cross because the route is familiar.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Follow other pedestrians without checking conditions.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Assume the water is shallow because the road is usually flat.",
+                "is_correct": false
+            }
         ]
     },
     {
@@ -68,11 +120,24 @@
         "explanation": "A temporary reduction in rainfall does not necessarily remove existing flood hazards. Official evacuation instructions should still be followed.",
         "source_url": null,
         "is_active": false,
+        "is_dynamic": false,
         "choices": [
-            {"choice_text": "Follow the evacuation instruction using the designated safe route.", "is_correct": true},
-            {"choice_text": "Wait for rainfall to become heavy again.", "is_correct": false},
-            {"choice_text": "Cancel evacuation because the rain has weakened.", "is_correct": false},
-            {"choice_text": "Use the current rainfall alone to determine safety.", "is_correct": false}
+            {
+                "choice_text": "Follow the evacuation instruction using the designated safe route.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Wait for rainfall to become heavy again.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Cancel evacuation because the rain has weakened.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Use the current rainfall alone to determine safety.",
+                "is_correct": false
+            }
         ]
     },
     {
@@ -83,11 +148,24 @@
         "explanation": "Historical precipitation estimates describe rainfall amounts. Additional evidence is needed to confirm flooding or its impacts.",
         "source_url": null,
         "is_active": false,
+        "is_dynamic": false,
         "choices": [
-            {"choice_text": "The historical data indicates substantial precipitation, but flooding requires separate evidence.", "is_correct": true},
-            {"choice_text": "Every barangay in the municipality experienced flooding.", "is_correct": false},
-            {"choice_text": "A super typhoon definitely occurred on that date.", "is_correct": false},
-            {"choice_text": "All households experienced the same rainfall and impacts.", "is_correct": false}
+            {
+                "choice_text": "The historical data indicates substantial precipitation, but flooding requires separate evidence.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Every barangay in the municipality experienced flooding.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "A super typhoon definitely occurred on that date.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "All households experienced the same rainfall and impacts.",
+                "is_correct": false
+            }
         ]
     },
     {
@@ -98,11 +176,24 @@
         "explanation": "Follow official advisories and remain in an appropriate safe shelter away from windows and exposed areas.",
         "source_url": null,
         "is_active": false,
+        "is_dynamic": false,
         "choices": [
-            {"choice_text": "Remain in an appropriate safe shelter and monitor official advisories.", "is_correct": true},
-            {"choice_text": "Stay near windows to observe outdoor conditions.", "is_correct": false},
-            {"choice_text": "Continue unnecessary outdoor activities.", "is_correct": false},
-            {"choice_text": "Rely exclusively on neighborhood observations.", "is_correct": false}
+            {
+                "choice_text": "Remain in an appropriate safe shelter and monitor official advisories.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Stay near windows to observe outdoor conditions.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Continue unnecessary outdoor activities.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Rely exclusively on neighborhood observations.",
+                "is_correct": false
+            }
         ]
     },
     {
@@ -113,11 +204,24 @@
         "explanation": "Organizers should reassess activities using official warnings and the school's emergency procedures.",
         "source_url": null,
         "is_active": false,
+        "is_dynamic": false,
         "choices": [
-            {"choice_text": "Follow official advisories and adjust or postpone activities according to school safety procedures.", "is_correct": true},
-            {"choice_text": "Proceed because participants have already arrived.", "is_correct": false},
-            {"choice_text": "Use the planned schedule as the main basis for decisions.", "is_correct": false},
-            {"choice_text": "Wait for visible damage before reconsidering the program.", "is_correct": false}
+            {
+                "choice_text": "Follow official advisories and adjust or postpone activities according to school safety procedures.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Proceed because participants have already arrived.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Use the planned schedule as the main basis for decisions.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Wait for visible damage before reconsidering the program.",
+                "is_correct": false
+            }
         ]
     },
     {
@@ -128,11 +232,24 @@
         "explanation": "Wind gust estimates alone cannot establish tropical cyclone classification or confirm landfall. Official cyclone records are necessary.",
         "source_url": null,
         "is_active": false,
+        "is_dynamic": false,
         "choices": [
-            {"choice_text": "No. Verify the event using official tropical cyclone records.", "is_correct": true},
-            {"choice_text": "Yes. A high gust automatically confirms a super typhoon.", "is_correct": false},
-            {"choice_text": "Yes. All strong wind events are tropical cyclone landfalls.", "is_correct": false},
-            {"choice_text": "The event can be classified using rainfall totals alone.", "is_correct": false}
+            {
+                "choice_text": "No. Verify the event using official tropical cyclone records.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Yes. A high gust automatically confirms a super typhoon.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Yes. All strong wind events are tropical cyclone landfalls.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "The event can be classified using rainfall totals alone.",
+                "is_correct": false
+            }
         ]
     },
     {
@@ -143,11 +260,24 @@
         "explanation": "Official weather and local disaster management advisories provide more reliable guidance than unverified social media posts.",
         "source_url": null,
         "is_active": false,
+        "is_dynamic": false,
         "choices": [
-            {"choice_text": "Current official weather and local disaster management advisories.", "is_correct": true},
-            {"choice_text": "The social media post with the most reactions.", "is_correct": false},
-            {"choice_text": "An old weather forecast shared by a friend.", "is_correct": false},
-            {"choice_text": "The most frequently repeated rumor.", "is_correct": false}
+            {
+                "choice_text": "Current official weather and local disaster management advisories.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "The social media post with the most reactions.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "An old weather forecast shared by a friend.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "The most frequently repeated rumor.",
+                "is_correct": false
+            }
         ]
     },
     {
@@ -158,11 +288,24 @@
         "explanation": "A coordinated emergency plan should include verified evacuation arrangements, communication methods, essential supplies, and the needs of family members.",
         "source_url": null,
         "is_active": false,
+        "is_dynamic": false,
         "choices": [
-            {"choice_text": "Prepare supplies, communication arrangements, and verified evacuation plans together.", "is_correct": true},
-            {"choice_text": "Prepare supplies without discussing evacuation arrangements.", "is_correct": false},
-            {"choice_text": "Select a meeting place without checking its safety.", "is_correct": false},
-            {"choice_text": "Leave all preparations until an emergency occurs.", "is_correct": false}
+            {
+                "choice_text": "Prepare supplies, communication arrangements, and verified evacuation plans together.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Prepare supplies without discussing evacuation arrangements.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Select a meeting place without checking its safety.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Leave all preparations until an emergency occurs.",
+                "is_correct": false
+            }
         ]
     },
     {
@@ -173,11 +316,341 @@
         "explanation": "The family should follow official evacuation instructions and use a verified safe shelter and route rather than make uncertain travel arrangements.",
         "source_url": null,
         "is_active": false,
+        "is_dynamic": false,
         "choices": [
-            {"choice_text": "Follow official evacuation instructions and confirm safe shelter and travel arrangements.", "is_correct": true},
-            {"choice_text": "Choose the most distant accommodation regardless of route conditions.", "is_correct": false},
-            {"choice_text": "Base the decision only on the comfort of the destination.", "is_correct": false},
-            {"choice_text": "Delay the decision until local conditions visibly worsen.", "is_correct": false}
+            {
+                "choice_text": "Follow official evacuation instructions and confirm safe shelter and travel arrangements.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Choose the most distant accommodation regardless of route conditions.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Base the decision only on the comfort of the destination.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Delay the decision until local conditions visibly worsen.",
+                "is_correct": false
+            }
+        ]
+    },
+    {
+        "code": "DYN-HEAT-001",
+        "category": "heat",
+        "difficulty": "medium",
+        "scenario": "On {date}, {location} experienced an estimated maximum temperature of {temperature_max}°C. Suppose similar conditions are forecast during a school event. Which preparation best addresses heat-related risks?",
+        "explanation": "Rescheduling activities, providing shade and water, and allowing rest breaks reduce heat exposure. Current official heat advisories should also guide decisions.",
+        "source_url": null,
+        "is_active": false,
+        "is_dynamic": true,
+        "weather_variable": "temperature_max",
+        "minimum_value": 32,
+        "maximum_value": null,
+        "choices": [
+            {
+                "choice_text": "Adjust the schedule to cooler hours and provide shaded rest areas and water.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Keep the schedule but reduce the number of participants.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Keep activities outdoors but provide additional seating.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Shorten the opening program while retaining the original activity schedule.",
+                "is_correct": false
+            }
+        ]
+    },
+    {
+        "code": "DYN-RAIN-001",
+        "category": "rainfall",
+        "difficulty": "medium",
+        "scenario": "On {date}, {location} experienced an estimated {precipitation} mm of daily precipitation. Suppose similar rainfall is forecast tomorrow. Which information would best help your family assess potential flood risk?",
+        "explanation": "Historical rainfall provides useful context, but current official flood advisories and river conditions are necessary for assessing present hazards.",
+        "source_url": null,
+        "is_active": false,
+        "is_dynamic": true,
+        "weather_variable": "precipitation",
+        "minimum_value": 50,
+        "maximum_value": null,
+        "choices": [
+            {
+                "choice_text": "Official local flood advisories and expected river conditions.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Historical rainfall totals from the same month.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Weather observations from a neighboring municipality.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "The previous day's rainfall measurements.",
+                "is_correct": false
+            }
+        ]
+    },
+    {
+        "code": "DYN-WIND-001",
+        "category": "strong_wind",
+        "difficulty": "medium",
+        "scenario": "Historical weather data for {location} on {date} indicates estimated maximum wind gusts of {wind_gusts_max} km/h. If similar conditions are forecast during a community event, what should organizers prioritize?",
+        "explanation": "Current official warnings, venue safety, and established emergency procedures should guide decisions. Historical wind gusts alone cannot determine current safety.",
+        "source_url": null,
+        "is_active": false,
+        "is_dynamic": true,
+        "weather_variable": "wind_gusts_max",
+        "minimum_value": 40,
+        "maximum_value": null,
+        "choices": [
+            {
+                "choice_text": "Review current warnings and assess whether the venue and planned activities remain appropriate.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Base the decision primarily on attendance numbers.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Use historical wind conditions as the only basis for proceeding.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Adjust the event duration without reassessing the venue.",
+                "is_correct": false
+            }
+        ]
+    },
+    {
+        "code": "HEAT-004",
+        "category": "heat",
+        "difficulty": "easy",
+        "scenario": "On a hot afternoon, a younger sibling falls asleep in the car just as your family reaches the market. What should the adults do?",
+        "explanation": "The inside of a parked car can get dangerously hot quickly, even when a window is partly open. Take the child with you when leaving the vehicle.",
+        "source_url": "https://www.cdc.gov/heat-health/risk-factors/infants-and-children.html",
+        "is_active": false,
+        "is_dynamic": false,
+        "choices": [
+            {
+                "choice_text": "Leave the child in a shaded parking space while someone shops.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Take the child out of the car and bring them along.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Open the windows a little and check back after shopping.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Leave the child with a bottle of water and a battery-powered fan.",
+                "is_correct": false
+            }
+        ]
+    },
+    {
+        "code": "HEAT-005",
+        "category": "heat",
+        "difficulty": "medium",
+        "scenario": "Your school is checking tomorrow’s conditions before an outdoor activity. Which source gives the most relevant local heat index information?",
+        "explanation": "PAGASA publishes current heat index observations and forecasts. Use the latest information for your area when planning outdoor activities.",
+        "source_url": "https://pagasa.dost.gov.ph/weather/heat-index",
+        "is_active": false,
+        "is_dynamic": false,
+        "choices": [
+            {
+                "choice_text": "A screenshot of yesterday’s heat index for another province.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "A nationwide average temperature posted last month.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "The latest PAGASA heat index information for your area.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "The temperature shown on a thermometer inside the classroom.",
+                "is_correct": false
+            }
+        ]
+    },
+    {
+        "code": "RAIN-004",
+        "category": "rainfall",
+        "difficulty": "easy",
+        "scenario": "You hear thunder while waiting for a ride beside an open-sided waiting shed. An enclosed school building nearby is open and safely reachable. Where should you go?",
+        "explanation": "Go inside the enclosed building as soon as you hear thunder. Open-sided sheds can keep rain off you, but they do not provide safe shelter from lightning.",
+        "source_url": "https://www.weather.gov/safety/lightning-safety-overview",
+        "is_active": false,
+        "is_dynamic": false,
+        "choices": [
+            {
+                "choice_text": "Stay under the waiting shed until the rain starts.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Move under the nearest tall tree.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Wait under the open gate where your ride can see you.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Go inside the enclosed school building.",
+                "is_correct": true
+            }
+        ]
+    },
+    {
+        "code": "RAIN-005",
+        "category": "rainfall",
+        "difficulty": "medium",
+        "scenario": "Floodwater covered your household’s drinking-water well. The water now looks clear. What is the safest plan for drinking water?",
+        "explanation": "Floodwater can contaminate a well even when the water looks clear. Use a confirmed safe supply and follow local health guidance on testing the well before drinking from it again.",
+        "source_url": "https://www.cdc.gov/water-emergency/about/how-to-disinfect-wells-after-an-emergency.html",
+        "is_active": false,
+        "is_dynamic": false,
+        "choices": [
+            {
+                "choice_text": "Use a confirmed safe water supply until local health guidance and testing confirm the well is safe.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Use the well water once it looks clear after pumping.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Use the well water whenever it no longer smells unusual.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Use the well water after pouring it through a clean cloth.",
+                "is_correct": false
+            }
+        ]
+    },
+    {
+        "code": "WIND-004",
+        "category": "strong_wind",
+        "difficulty": "easy",
+        "scenario": "Strong winds are forecast later today. It is still safe to be outside and there are empty bins and lightweight chairs in your yard. How should your family prepare?",
+        "explanation": "Bring loose objects inside or secure them before winds increase. Gusts can turn ordinary outdoor items into flying debris.",
+        "source_url": "https://www.weather.gov/safety/wind-before",
+        "is_active": false,
+        "is_dynamic": false,
+        "choices": [
+            {
+                "choice_text": "Place the chairs close to a window so they are easy to watch.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Put everything in a pile outdoors and leave it unsecured.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Bring the loose items inside or secure them before the wind picks up.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Wait until the gusts are strong to see which items move.",
+                "is_correct": false
+            }
+        ]
+    },
+    {
+        "code": "WIND-005",
+        "category": "strong_wind",
+        "difficulty": "medium",
+        "scenario": "After a windy storm, you see a fallen power line near the barangay road. What should you do?",
+        "explanation": "A fallen power line may still be energized, even without visible sparks. Stay well clear and report it to the electric utility or local authorities.",
+        "source_url": "https://www.weather.gov/safety/wind-during",
+        "is_active": false,
+        "is_dynamic": false,
+        "choices": [
+            {
+                "choice_text": "Go close enough to see whether the line is sparking.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Stay well away and report it from a safe location.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "Try to move the line off the road with a wooden tool.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Walk past it once the wind dies down.",
+                "is_correct": false
+            }
+        ]
+    },
+    {
+        "code": "GEN-004",
+        "category": "general",
+        "difficulty": "easy",
+        "scenario": "A storm knocks out the power at home. What helps food in the refrigerator stay cold while you wait for electricity to return?",
+        "explanation": "Keep the refrigerator and freezer doors closed as much as possible. Opening them lets cold air escape and makes the food warm faster.",
+        "source_url": "https://www.ready.gov/sites/default/files/2024-03/ready.gov_power-outage_hazard-info-sheet.pdf",
+        "is_active": false,
+        "is_dynamic": false,
+        "choices": [
+            {
+                "choice_text": "Open the refrigerator every few minutes to check whether it still feels cold.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Leave the refrigerator door partly open so you can tell when the light comes back.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Move the chilled food onto the kitchen counter.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "Keep the refrigerator and freezer doors closed as much as possible.",
+                "is_correct": true
+            }
+        ]
+    },
+    {
+        "code": "GEN-005",
+        "category": "general",
+        "difficulty": "easy",
+        "scenario": "Your household is packing a small bag for a possible weather emergency. Which set of supplies is the most useful starting point?",
+        "explanation": "Drinking water, a flashlight with spare batteries, and needed medicines cover essentials if you have to leave quickly or lose power.",
+        "source_url": "https://www.ready.gov/sites/default/files/2024-05/ready_supply-kit-checklist.pdf",
+        "is_active": false,
+        "is_dynamic": false,
+        "choices": [
+            {
+                "choice_text": "Drinking water, a flashlight with spare batteries, and needed medicines.",
+                "is_correct": true
+            },
+            {
+                "choice_text": "A large speaker, glass drinking cups, and a spare blanket.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "A mains-powered lamp, an extension cord, and an electric kettle.",
+                "is_correct": false
+            },
+            {
+                "choice_text": "A camera, a tripod, and extra memory cards.",
+                "is_correct": false
+            }
         ]
     }
 ]

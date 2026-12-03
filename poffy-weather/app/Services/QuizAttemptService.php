@@ -57,7 +57,7 @@ class QuizAttemptService
             $playerToken
         );
 
-        $generated = $this->generator->generate(
+        $generated = $this->generator->generateForAttempt(
             $location,
             $history,
             $includeDrafts
@@ -147,8 +147,8 @@ class QuizAttemptService
                     'position' => $index + 1,
                     'category' => $original->category,
                     'difficulty' => $original->difficulty,
-                    'scenario' => $original->scenario,
-                    'explanation' => $original->explanation,
+                    'scenario' => $item['scenario'],
+                    'explanation' => $item['explanation'],
                     'source_url' => $original->source_url,
                     'choices' => $choices,
                     'correct_choice_index' => $correctIndex,

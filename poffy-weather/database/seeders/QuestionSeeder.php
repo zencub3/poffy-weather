@@ -99,6 +99,46 @@ class QuestionSeeder extends Seeder
 
                 $codes[] = $code;
 
+                if ($data['is_dynamic'] ?? false) {
+                        $allowedVariables = [
+                            'temperature_max',
+                            'temperature_min',
+                            'precipitation',
+                            'wind_speed_max',
+                            'wind_gusts_max',
+                        ];
+
+                        if (!in_array(
+                            $data['weather_variable'] ?? '',
+                            $allowedVariables,
+                            true
+                        )) {
+                            throw new RuntimeException(
+                                "Invalid weather variable: {$code}"
+                            );
+                        }
+
+                        foreach (['minimum_value', 'maximum_value'] as $field) {
+                            if (
+                                isset($data[$field]) &&
+                                !is_numeric($data[$field])
+                            ) {
+                                throw new RuntimeException(
+                                    "Invalid weather constraint: {$code}"
+                                );
+                            }
+                        }
+
+                        if (
+                            isset($data['minimum_value'], $data['maximum_value']) &&
+                            $data['minimum_value'] > $data['maximum_value']
+                        ) {
+                            throw new RuntimeException(
+                                "Invalid weather range: {$code}"
+                            );
+                        }
+                    }
+
                 $question = Question::updateOrCreate(
                     ['code' => $code],
                     [
@@ -108,6 +148,14 @@ class QuestionSeeder extends Seeder
                         'explanation' => $data['explanation'],
                         'source_url' => $data['source_url'] ?? null,
                         'is_active' => $data['is_active'] ?? false,
+
+                        'is_dynamic' => $data['is_dynamic'] ?? false,
+                        'weather_variable' =>
+                            $data['weather_variable'] ?? null,
+                        'minimum_value' =>
+                            $data['minimum_value'] ?? null,
+                        'maximum_value' =>
+                            $data['maximum_value'] ?? null,
                     ]
                 );
 

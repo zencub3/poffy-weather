@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\NoEligibleWeatherRecord;
 use App\Models\Location;
 use App\Models\Question;
 use InvalidArgumentException;
@@ -39,8 +40,8 @@ class DynamicQuestionService
 
         $query = $location->weatherRecords()
             ->whereBetween('date', [
-                '2021-01-01',
-                '2025-12-31',
+                WeatherAnalysisService::START_DATE,
+                WeatherAnalysisService::END_DATE,
             ])
             ->whereNotNull($variable);
 
@@ -65,7 +66,7 @@ class DynamicQuestionService
             ->first();
 
         if (!$record) {
-            throw new RuntimeException(
+            throw new NoEligibleWeatherRecord(
                 'No suitable historical weather record.'
             );
         }

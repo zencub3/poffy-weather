@@ -1,9 +1,8 @@
 # Poffy Weather
 
-A Laravel 13 application for a Cagayan weather project. The repository contains
-location services and 29 saved city/municipality records with coordinates. The
-home page is currently Laravel's welcome page; the weather UI and JSON endpoints
-are still to be implemented.
+Poffy is a cat-themed weather awareness and disaster preparedness quiz for the
+29 cities and municipalities of Cagayan, Philippines. Solo rounds use weather
+records already stored in SQLite and a snapshot of ten questions per game.
 
 ## Requirements
 
@@ -40,6 +39,36 @@ To serve already-built assets without the Vite watcher:
 php artisan serve
 ```
 
+## Play the local prototype
+
+In the existing `.env`, set `APP_ENV=local` and
+`POFFY_ALLOW_DRAFT_QUESTIONS=true`. Then run these commands from the
+application folder:
+
+```sh
+php artisan config:clear
+npm run build
+php artisan serve --host=127.0.0.1 --port=8001
+```
+
+Open <http://127.0.0.1:8001>, choose a locality, and select **Start Quiz**.
+Use `composer dev` for live reloading. If an interrupted Vite watcher left a
+`public/hot` marker, restart the watcher with `composer dev`, or remove the
+generated marker after confirming that Vite is stopped to serve the compiled
+assets.
+
+The existing prototype database already contains the question bank. If starting
+with a newly created database, run `php artisan db:seed --class=QuestionSeeder`
+once to import the bundled questions. For a new checkout, complete the
+first-time setup above to install dependencies and load locality records.
+
+The draft setting defaults to false and takes effect only in Laravel’s
+`local` environment. The current bank has 20 static drafts and 3 historical
+templates. Localities without eligible historical records can use static
+questions when at least ten are available. A replay uses unseen eligible
+questions first and fills remaining slots from earlier rounds. Guest progress
+is available while the same browser session is retained.
+
 ## Environment variables
 
 Each collaborator has their own ignored `.env`. `.env.example` contains shared
@@ -49,6 +78,7 @@ defaults without credentials. Keep `APP_KEY` unchanged once generated.
 | --- | --- |
 | `APP_NAME` | `Poffy Weather`, also used as the page title |
 | `APP_ENV`, `APP_DEBUG` | `local`, `true` for development |
+| `POFFY_ALLOW_DRAFT_QUESTIONS` | `false`; set to `true` for local demonstrations |
 | `APP_URL` | `http://127.0.0.1:8001` |
 | `SERVER_HOST`, `SERVER_PORT` | Laravel listener: `127.0.0.1`, `8001` |
 | `VITE_HOST`, `VITE_PORT` | Vite listener: `127.0.0.1`, `5173` |
@@ -76,12 +106,12 @@ app/
 bootstrap/app.php        Web/API route and middleware registration
 config/                  Laravel settings; API environment mappings in services.php
 database/
-  data/                  Bundled Cagayan locations
+  data/                  Bundled Cagayan locations and draft question bank
   migrations/            Database schema changes
   seeders/               DatabaseSeeder delegates to LocationSeeder
 resources/
   views/layouts/         Shared HTML page shell
-  views/pages/           Page content (home.blade.php)
+  views/pages/           Homepage, quiz, and results
   css/app.css            Tailwind stylesheet entry point
   js/app.js              JavaScript entry point
 routes/
@@ -118,3 +148,14 @@ not working weather endpoints.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for working together through GitHub branches
 and pull requests.
+
+## Development checklist
+
+- [x] Build the responsive homepage and connect it to saved locality records.
+- [x] Generate and resume ten-question rounds with saved question and choice order.
+- [x] Validate and score answers server-side, then show ranks and educational review.
+- [x] Preserve completed attempts and prioritize unseen questions on replay.
+- [x] Cover gameplay, ownership, validation, scoring, and draft access in feature tests.
+- [ ] Review and approve the question bank before public play.
+- [ ] Complete the historical dataset for the 2021–2025 window.
+- [ ] Implement Party Mode in a future iteration.

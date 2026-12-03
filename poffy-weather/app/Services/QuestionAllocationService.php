@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\NoHistoricalWeather;
 use App\Models\Location;
 
 class QuestionAllocationService
@@ -12,8 +13,11 @@ class QuestionAllocationService
 
     public function allocate(Location $location): array
     {
-        $analysis = $this->weatherAnalysis
-            ->analyze($location);
+        try {
+            $analysis = $this->weatherAnalysis->analyze($location);
+        } catch (NoHistoricalWeather) {
+            return $this->allocateFromFrequencies([]);
+        }
 
         return $this->allocateFromFrequencies(
             $analysis['category_frequency']
