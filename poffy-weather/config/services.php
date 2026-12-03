@@ -36,27 +36,15 @@ return [
     ],
 
     'psgc' => [
-    'base_url' => env(
-        'PSGC_BASE_URL',
-        'https://psgc.cloud/api'
-    ),
-    'province_code' => env(
-        'PSGC_PROVINCE_CODE',
-        '0201500000'
-    ),
-    'timeout' => 15,
-],
+        'base_url' => env('PSGC_BASE_URL', 'https://psgc.cloud/api'),
+        'province_code' => env('PSGC_PROVINCE_CODE', '0201500000'),
+        'timeout' => (int) env('PSGC_TIMEOUT', 15),
+    ],
 
     'open_meteo' => [
-    'geocoding_url' => env(
-        'OPEN_METEO_GEOCODING_URL',
-        'https://geocoding-api.open-meteo.com/v1/search'
-    ),
-    'historical_url' => env(
-        'OPEN_METEO_HISTORICAL_URL',
-        'https://archive-api.open-meteo.com/v1/archive'
-    ),
-    'timeout' => 15,
-],
+        'geocoding_url' => env('OPEN_METEO_GEOCODING_URL', 'https://geocoding-api.open-meteo.com/v1/search'),
+        'historical_url' => env('OPEN_METEO_HISTORICAL_URL', 'https://archive-api.open-meteo.com/v1/archive'),
+        'timeout' => (int) env('OPEN_METEO_TIMEOUT', 15),
+    ],
 
 ];
