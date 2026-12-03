@@ -19,14 +19,21 @@ class Question extends Model
         'explanation',
         'source_url',
         'is_active',
+        'is_dynamic',
+        'weather_variable',
+        'minimum_value',
+        'maximum_value',
     ];
 
     protected function casts(): array
-    {
-        return [
-            'is_active' => 'boolean',
-        ];
-    }
+{
+    return [
+        'is_active' => 'boolean',
+        'is_dynamic' => 'boolean',
+        'minimum_value' => 'float',
+        'maximum_value' => 'float',
+    ];
+}
 
     public function choices(): HasMany
     {
