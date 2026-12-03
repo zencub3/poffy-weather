@@ -1,0 +1,134 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Question;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use RuntimeException;
+
+class QuestionSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $path = database_path('data/questions.json');
+
+        if (!File::exists($path)) {
+            throw new RuntimeException(
+                'Question bank JSON file is missing.'
+            );
+        }
+
+        $questions = json_decode(
+            File::get($path),
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        );
+
+        if (!is_array($questions) || empty($questions)) {
+            throw new RuntimeException(
+                'Question bank is empty or invalid.'
+            );
+        }
+
+        $codes = [];
+
+        DB::transaction(function () use ($questions, &$codes) {
+            foreach ($questions as $data) {
+                $code = $data['code'] ?? '';
+                $choices = $data['choices'] ?? [];
+
+                if (
+                    empty($code) ||
+                    empty($data['scenario']) ||
+                    empty($data['explanation']) ||
+                    in_array($code, $codes, true) ||
+                    !in_array($data['category'] ?? '', [
+                        'heat',
+                        'rainfall',
+                        'strong_wind',
+                        'general',
+                    ], true) ||
+                    !in_array($data['difficulty'] ?? '', [
+                        'easy',
+                        'medium',
+                        'hard',
+                    ], true) ||
+                    count($choices) !== 4
+                ) {
+                    throw new RuntimeException(
+                        "Invalid question: {$code}"
+                    );
+                }
+
+                foreach ($choices as $choice) {
+                    if (
+                        empty($choice['choice_text']) ||
+                        !is_bool($choice['is_correct'] ?? null)
+                    ) {
+                        throw new RuntimeException(
+                            "Invalid choice: {$code}"
+                        );
+                    }
+                }
+
+                if (
+                    collect($choices)
+                        ->whereStrict('is_correct', true)
+                        ->count() !== 1 ||
+                    collect($choices)
+                        ->pluck('choice_text')
+                        ->unique()
+                        ->count() !== 4
+                ) {
+                    throw new RuntimeException(
+                        "Invalid answer choices: {$code}"
+                    );
+                }
+
+                if (
+                    ($data['is_active'] ?? false) === true &&
+                    empty($data['source_url'])
+                ) {
+                    throw new RuntimeException(
+                        "Active question requires a source: {$code}"
+                    );
+                }
+
+                $codes[] = $code;
+
+                $question = Question::updateOrCreate(
+                    ['code' => $code],
+                    [
+                        'category' => $data['category'],
+                        'difficulty' => $data['difficulty'],
+                        'scenario' => $data['scenario'],
+                        'explanation' => $data['explanation'],
+                        'source_url' => $data['source_url'] ?? null,
+                        'is_active' => $data['is_active'] ?? false,
+                    ]
+                );
+
+                foreach ($choices as $choice) {
+                    $question->choices()->updateOrCreate(
+                        ['choice_text' => $choice['choice_text']],
+                        ['is_correct' => $choice['is_correct']]
+                    );
+                }
+
+                $question->choices()
+                    ->whereNotIn(
+                        'choice_text',
+                        array_column($choices, 'choice_text')
+                    )
+                    ->delete();
+            }
+        });
+
+        $this->command?->info(
+            count($questions) . ' questions successfully seeded.'
+        );
+    }
+}

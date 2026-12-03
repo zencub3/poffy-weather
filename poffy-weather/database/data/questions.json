@@ -1,0 +1,183 @@
+
+[
+    {
+        "code": "HEAT-001",
+        "category": "heat",
+        "difficulty": "easy",
+        "scenario": "During an outdoor school activity on a very hot afternoon, a student begins feeling dizzy. What should the group do first?",
+        "explanation": "The student should stop the activity, move to a cooler place, inform a responsible adult, and receive appropriate assistance.",
+        "source_url": null,
+        "is_active": false,
+        "choices": [
+            {"choice_text": "Stop the activity and seek assistance in a cooler area.", "is_correct": true},
+            {"choice_text": "Continue the activity after a short standing break.", "is_correct": false},
+            {"choice_text": "Wait until the activity ends before reporting the symptoms.", "is_correct": false},
+            {"choice_text": "Remain outdoors while monitoring the symptoms.", "is_correct": false}
+        ]
+    },
+    {
+        "code": "HEAT-002",
+        "category": "heat",
+        "difficulty": "medium",
+        "scenario": "A community event is scheduled during a period of unusually high temperatures. Which preparation best reduces heat-related risks?",
+        "explanation": "Adjusting activity schedules, providing shade and drinking water, and allowing rest breaks reduce exposure to excessive heat.",
+        "source_url": null,
+        "is_active": false,
+        "choices": [
+            {"choice_text": "Move activities to cooler hours and provide shaded rest areas and water.", "is_correct": true},
+            {"choice_text": "Keep the schedule but shorten the opening ceremony.", "is_correct": false},
+            {"choice_text": "Provide drinking water only after activities finish.", "is_correct": false},
+            {"choice_text": "Reduce attendance without changing activity conditions.", "is_correct": false}
+        ]
+    },
+    {
+        "code": "HEAT-003",
+        "category": "heat",
+        "difficulty": "hard",
+        "scenario": "Two outdoor events have similar air temperatures, but one location has much higher humidity. What should organizers consider?",
+        "explanation": "Higher humidity can reduce the effectiveness of evaporative cooling. Air temperature alone does not fully describe heat stress.",
+        "source_url": null,
+        "is_active": false,
+        "choices": [
+            {"choice_text": "Consider humidity, heat index guidance, and local conditions when planning activities.", "is_correct": true},
+            {"choice_text": "Treat both locations as having identical heat-related risks.", "is_correct": false},
+            {"choice_text": "Use air temperature as the only basis for safety decisions.", "is_correct": false},
+            {"choice_text": "Assess the risk using the previous day's temperature alone.", "is_correct": false}
+        ]
+    },
+    {
+        "code": "RAIN-001",
+        "category": "rainfall",
+        "difficulty": "easy",
+        "scenario": "Continuous rainfall has caused water to accumulate across your usual route home. What is the safest decision?",
+        "explanation": "Avoid entering floodwater and seek an alternative safe route or assistance from responsible adults and local authorities.",
+        "source_url": null,
+        "is_active": false,
+        "choices": [
+            {"choice_text": "Avoid the flooded route and seek a verified safe alternative.", "is_correct": true},
+            {"choice_text": "Cross because the route is familiar.", "is_correct": false},
+            {"choice_text": "Follow other pedestrians without checking conditions.", "is_correct": false},
+            {"choice_text": "Assume the water is shallow because the road is usually flat.", "is_correct": false}
+        ]
+    },
+    {
+        "code": "RAIN-002",
+        "category": "rainfall",
+        "difficulty": "medium",
+        "scenario": "A family receives an official evacuation instruction after several days of heavy rainfall. The rain has temporarily weakened. What should they do?",
+        "explanation": "A temporary reduction in rainfall does not necessarily remove existing flood hazards. Official evacuation instructions should still be followed.",
+        "source_url": null,
+        "is_active": false,
+        "choices": [
+            {"choice_text": "Follow the evacuation instruction using the designated safe route.", "is_correct": true},
+            {"choice_text": "Wait for rainfall to become heavy again.", "is_correct": false},
+            {"choice_text": "Cancel evacuation because the rain has weakened.", "is_correct": false},
+            {"choice_text": "Use the current rainfall alone to determine safety.", "is_correct": false}
+        ]
+    },
+    {
+        "code": "RAIN-003",
+        "category": "rainfall",
+        "difficulty": "hard",
+        "scenario": "Historical data shows that your municipality experienced 100 mm of precipitation in one day. What can you reasonably conclude?",
+        "explanation": "Historical precipitation estimates describe rainfall amounts. Additional evidence is needed to confirm flooding or its impacts.",
+        "source_url": null,
+        "is_active": false,
+        "choices": [
+            {"choice_text": "The historical data indicates substantial precipitation, but flooding requires separate evidence.", "is_correct": true},
+            {"choice_text": "Every barangay in the municipality experienced flooding.", "is_correct": false},
+            {"choice_text": "A super typhoon definitely occurred on that date.", "is_correct": false},
+            {"choice_text": "All households experienced the same rainfall and impacts.", "is_correct": false}
+        ]
+    },
+    {
+        "code": "WIND-001",
+        "category": "strong_wind",
+        "difficulty": "easy",
+        "scenario": "Strong winds are developing while your family is at home. Which action is most appropriate?",
+        "explanation": "Follow official advisories and remain in an appropriate safe shelter away from windows and exposed areas.",
+        "source_url": null,
+        "is_active": false,
+        "choices": [
+            {"choice_text": "Remain in an appropriate safe shelter and monitor official advisories.", "is_correct": true},
+            {"choice_text": "Stay near windows to observe outdoor conditions.", "is_correct": false},
+            {"choice_text": "Continue unnecessary outdoor activities.", "is_correct": false},
+            {"choice_text": "Rely exclusively on neighborhood observations.", "is_correct": false}
+        ]
+    },
+    {
+        "code": "WIND-002",
+        "category": "strong_wind",
+        "difficulty": "medium",
+        "scenario": "A school receives a severe weather advisory before an outdoor sports program. What is the most appropriate response?",
+        "explanation": "Organizers should reassess activities using official warnings and the school's emergency procedures.",
+        "source_url": null,
+        "is_active": false,
+        "choices": [
+            {"choice_text": "Follow official advisories and adjust or postpone activities according to school safety procedures.", "is_correct": true},
+            {"choice_text": "Proceed because participants have already arrived.", "is_correct": false},
+            {"choice_text": "Use the planned schedule as the main basis for decisions.", "is_correct": false},
+            {"choice_text": "Wait for visible damage before reconsidering the program.", "is_correct": false}
+        ]
+    },
+    {
+        "code": "WIND-003",
+        "category": "strong_wind",
+        "difficulty": "hard",
+        "scenario": "A historical weather record shows unusually high wind gusts. A friend claims this proves a super typhoon made landfall in the municipality. Is this conclusion justified?",
+        "explanation": "Wind gust estimates alone cannot establish tropical cyclone classification or confirm landfall. Official cyclone records are necessary.",
+        "source_url": null,
+        "is_active": false,
+        "choices": [
+            {"choice_text": "No. Verify the event using official tropical cyclone records.", "is_correct": true},
+            {"choice_text": "Yes. A high gust automatically confirms a super typhoon.", "is_correct": false},
+            {"choice_text": "Yes. All strong wind events are tropical cyclone landfalls.", "is_correct": false},
+            {"choice_text": "The event can be classified using rainfall totals alone.", "is_correct": false}
+        ]
+    },
+    {
+        "code": "GEN-001",
+        "category": "general",
+        "difficulty": "easy",
+        "scenario": "Several conflicting weather announcements are circulating online. Which information should guide your family's preparations?",
+        "explanation": "Official weather and local disaster management advisories provide more reliable guidance than unverified social media posts.",
+        "source_url": null,
+        "is_active": false,
+        "choices": [
+            {"choice_text": "Current official weather and local disaster management advisories.", "is_correct": true},
+            {"choice_text": "The social media post with the most reactions.", "is_correct": false},
+            {"choice_text": "An old weather forecast shared by a friend.", "is_correct": false},
+            {"choice_text": "The most frequently repeated rumor.", "is_correct": false}
+        ]
+    },
+    {
+        "code": "GEN-002",
+        "category": "general",
+        "difficulty": "medium",
+        "scenario": "Your family is preparing an emergency plan before the rainy season. Which plan is most useful?",
+        "explanation": "A coordinated emergency plan should include verified evacuation arrangements, communication methods, essential supplies, and the needs of family members.",
+        "source_url": null,
+        "is_active": false,
+        "choices": [
+            {"choice_text": "Prepare supplies, communication arrangements, and verified evacuation plans together.", "is_correct": true},
+            {"choice_text": "Prepare supplies without discussing evacuation arrangements.", "is_correct": false},
+            {"choice_text": "Select a meeting place without checking its safety.", "is_correct": false},
+            {"choice_text": "Leave all preparations until an emergency occurs.", "is_correct": false}
+        ]
+    },
+    {
+        "code": "GEN-003",
+        "category": "general",
+        "difficulty": "hard",
+        "scenario": "An official evacuation instruction has been issued for a coastal community. Relatives offer accommodation elsewhere, but conditions along the travel route are uncertain. What should the family prioritize?",
+        "explanation": "The family should follow official evacuation instructions and use a verified safe shelter and route rather than make uncertain travel arrangements.",
+        "source_url": null,
+        "is_active": false,
+        "choices": [
+            {"choice_text": "Follow official evacuation instructions and confirm safe shelter and travel arrangements.", "is_correct": true},
+            {"choice_text": "Choose the most distant accommodation regardless of route conditions.", "is_correct": false},
+            {"choice_text": "Base the decision only on the comfort of the destination.", "is_correct": false},
+            {"choice_text": "Delay the decision until local conditions visibly worsen.", "is_correct": false}
+        ]
+    }
+]
