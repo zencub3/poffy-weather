@@ -1,0 +1,205 @@
+[
+    {
+        "psgc_code": "0201501000",
+        "name": "Abulug",
+        "province": "Cagayan",
+        "latitude": 18.44528,
+        "longitude": 121.45333
+    },
+    {
+        "psgc_code": "0201502000",
+        "name": "Alcala",
+        "province": "Cagayan",
+        "latitude": 17.9021,
+        "longitude": 121.65595
+    },
+    {
+        "psgc_code": "0201503000",
+        "name": "Allacapan",
+        "province": "Cagayan",
+        "latitude": 18.22598,
+        "longitude": 121.55615
+    },
+    {
+        "psgc_code": "0201504000",
+        "name": "Amulung",
+        "province": "Cagayan",
+        "latitude": 17.8357,
+        "longitude": 121.72375
+    },
+    {
+        "psgc_code": "0201505000",
+        "name": "Aparri",
+        "province": "Cagayan",
+        "latitude": 18.3566,
+        "longitude": 121.6406
+    },
+    {
+        "psgc_code": "0201506000",
+        "name": "Baggao",
+        "province": "Cagayan",
+        "latitude": 18.28208,
+        "longitude": 121.67198
+    },
+    {
+        "psgc_code": "0201507000",
+        "name": "Ballesteros",
+        "province": "Cagayan",
+        "latitude": 18.4126,
+        "longitude": 121.5152
+    },
+    {
+        "psgc_code": "0201508000",
+        "name": "Buguey",
+        "province": "Cagayan",
+        "latitude": 18.28823,
+        "longitude": 121.8331
+    },
+    {
+        "psgc_code": "0201509000",
+        "name": "Calayan",
+        "province": "Cagayan",
+        "latitude": 19.2607,
+        "longitude": 121.47733
+    },
+    {
+        "psgc_code": "0201510000",
+        "name": "Camalaniugan",
+        "province": "Cagayan",
+        "latitude": 18.274,
+        "longitude": 121.6748
+    },
+    {
+        "psgc_code": "0201511000",
+        "name": "Claveria",
+        "province": "Cagayan",
+        "latitude": 18.60742,
+        "longitude": 121.08322
+    },
+    {
+        "psgc_code": "0201512000",
+        "name": "Enrile",
+        "province": "Cagayan",
+        "latitude": 17.5596,
+        "longitude": 121.6974
+    },
+    {
+        "psgc_code": "0201513000",
+        "name": "Gattaran",
+        "province": "Cagayan",
+        "latitude": 18.06157,
+        "longitude": 121.6441
+    },
+    {
+        "psgc_code": "0201514000",
+        "name": "Gonzaga",
+        "province": "Cagayan",
+        "latitude": 18.25937,
+        "longitude": 121.99495
+    },
+    {
+        "psgc_code": "0201515000",
+        "name": "Iguig",
+        "province": "Cagayan",
+        "latitude": 17.7506,
+        "longitude": 121.73645
+    },
+    {
+        "psgc_code": "0201516000",
+        "name": "Lal-Lo",
+        "province": "Cagayan",
+        "latitude": 18.20198,
+        "longitude": 121.66085
+    },
+    {
+        "psgc_code": "0201517000",
+        "name": "Lasam",
+        "province": "Cagayan",
+        "latitude": 18.06519,
+        "longitude": 121.60065
+    },
+    {
+        "psgc_code": "0201518000",
+        "name": "Pamplona",
+        "province": "Cagayan",
+        "latitude": 18.46639,
+        "longitude": 121.34111
+    },
+    {
+        "psgc_code": "0201519000",
+        "name": "PeÃ±ablanca",
+        "province": "Cagayan",
+        "latitude": 17.63342,
+        "longitude": 121.78117
+    },
+    {
+        "psgc_code": "0201520000",
+        "name": "Piat",
+        "province": "Cagayan",
+        "latitude": 17.7905,
+        "longitude": 121.478
+    },
+    {
+        "psgc_code": "0201521000",
+        "name": "Rizal",
+        "province": "Cagayan",
+        "latitude": 17.8486,
+        "longitude": 121.3466
+    },
+    {
+        "psgc_code": "0201522000",
+        "name": "Sanchez-Mira",
+        "province": "Cagayan",
+        "latitude": 18.56163,
+        "longitude": 121.23189
+    },
+    {
+        "psgc_code": "0201523000",
+        "name": "Santa Ana",
+        "province": "Cagayan",
+        "latitude": 18.46986,
+        "longitude": 122.14775
+    },
+    {
+        "psgc_code": "0201524000",
+        "name": "Santa Praxedes",
+        "province": "Cagayan",
+        "latitude": 18.56667,
+        "longitude": 121
+    },
+    {
+        "psgc_code": "0201525000",
+        "name": "Santa Teresita",
+        "province": "Cagayan",
+        "latitude": 18.2472,
+        "longitude": 121.9127
+    },
+    {
+        "psgc_code": "0201526000",
+        "name": "Santo NiÃ±o",
+        "province": "Cagayan",
+        "latitude": 17.8838,
+        "longitude": 121.5692
+    },
+    {
+        "psgc_code": "0201527000",
+        "name": "Solana",
+        "province": "Cagayan",
+        "latitude": 17.6528,
+        "longitude": 121.691
+    },
+    {
+        "psgc_code": "0201528000",
+        "name": "Tuao",
+        "province": "Cagayan",
+        "latitude": 17.73641,
+        "longitude": 121.45635
+    },
+    {
+        "psgc_code": "0201529000",
+        "name": "Tuguegarao City ",
+        "province": "Cagayan",
+        "latitude": 17.61577,
+        "longitude": 121.72285
+    }
+]

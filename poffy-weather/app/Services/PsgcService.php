@@ -11,8 +11,8 @@ class PsgcService
 {
     public function getCagayanLocations(): Collection
     {
-        return Cache::remember(
-            'psgc.cagayan.locations',
+        $cachedLocations = Cache::remember(
+            'psgc.cagayan.locations.v2',
             now()->addHours(24),
             function () {
                 $baseUrl = rtrim(
@@ -73,8 +73,10 @@ class PsgcService
                     );
                 }
 
-                return $locations;
+                return $locations->toArray();
             }
         );
+
+        return collect($cachedLocations);
     }
 }
