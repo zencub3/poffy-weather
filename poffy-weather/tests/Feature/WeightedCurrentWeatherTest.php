@@ -32,7 +32,7 @@ beforeEach(function () {
 test('every new play fetches current data and snapshots seven historical plus three latest questions', function () {
     $firstPayload = poffyCurrentWeatherPayload();
     $secondPayload = $firstPayload;
-    $secondPayload['current']['temperature_2m'] = 32;
+    $secondPayload['current']['apparent_temperature'] = 39;
     Http::fake(['https://api.open-meteo.com/v1/forecast*' => Http::sequence()->push($firstPayload)->push($secondPayload)]);
     $service = app(QuizAttemptService::class);
     $player = (string) Str::uuid();
@@ -47,8 +47,8 @@ test('every new play fetches current data and snapshots seven historical plus th
     Http::assertSentCount(1);
     $second = $service->start($this->location, $player);
     Http::assertSentCount(2);
-    expect($second->questions[7]->weather_context['measurements']['temperature_2m'])->toBe(32)
-        ->and($first->fresh()->questions[7]->weather_context['measurements']['temperature_2m'])->toBe(30);
+    expect($second->questions[7]->scenario)->toContain('feels like 39.0°C')
+        ->and($first->fresh()->questions[7]->scenario)->toContain('feels like 34.5°C');
     Http::assertSent(fn ($request) => $request['timezone'] === 'Asia/Manila' && $request['latitude'] == 18.3566 && $request['wind_speed_unit'] === 'kmh');
 });
 
@@ -58,14 +58,6 @@ test('current mode uses the selected locality without an archive and requests fr
         'latitude' => 18.4693, 'longitude' => 122.1478,
     ]);
     $first = poffyCurrentWeatherPayload();
-    $first['current_units'] += [
-        'dew_point_2m' => '°C', 'cloud_cover' => '%', 'wind_gusts_10m' => 'km/h',
-        'precipitation' => 'mm', 'pressure_msl' => 'hPa', 'visibility' => 'm', 'wind_direction_10m' => '°',
-    ];
-    $first['current'] += [
-        'dew_point_2m' => 22, 'cloud_cover' => 98, 'wind_gusts_10m' => 25,
-        'precipitation' => 0, 'pressure_msl' => 1011, 'visibility' => 23840, 'wind_direction_10m' => 350,
-    ];
     $next = $first;
     $next['current']['precipitation'] = 1.2;
     Http::fake(['https://api.open-meteo.com/v1/forecast*' => Http::sequence()->push($first)->push($next)]);
@@ -82,13 +74,20 @@ test('current mode uses the selected locality without an archive and requests fr
         ->and($attempt->questions->pluck('question_code')->unique())->toHaveCount(10)
         ->and($attempt->questions->every(fn ($question) => $question->question_id === null &&
             $question->weather_context['kind'] === 'current' &&
-            str_contains($question->scenario, 'Open-Meteo update for Santa Ana')))->toBeTrue();
+            $question->weather_context['preparedness'] &&
+            str_contains($question->scenario, 'Open-Meteo estimate for Santa Ana')))->toBeTrue();
 
     $answers = [
-        'LIVE-TEMP' => '4.5 °C', 'LIVE-HUMIDITY' => '20.0 percentage points', 'LIVE-WIND' => '5.0 m/s',
-        'LIVE-DEW-POINT' => '8.0 °C', 'LIVE-CLOUD' => '2.0 %', 'LIVE-GUST' => '7.0 km/h',
-        'LIVE-PRECIPITATION' => '0.0 L', 'LIVE-PRESSURE' => '101.1 kPa',
-        'LIVE-VISIBILITY' => '23.8 km', 'LIVE-BEARING' => '10.0 °',
+        'LIVE-HEAT-PLAN' => 'Move the game to a cooler time or an indoor space and bring water.',
+        'LIVE-RAIN-PLAN' => 'Check the latest local forecast and decide where to go if the weather changes.',
+        'LIVE-WIND-PLAN' => 'Bring light items indoors and secure what you cannot move.',
+        'LIVE-THUNDER-SHELTER' => 'Inside the nearby school building.',
+        'LIVE-FLOODED-ROAD' => 'Turn back and take a safe route that avoids the floodwater.',
+        'LIVE-HEAT-WATER' => 'Bring water and take regular drink breaks along the way.',
+        'LIVE-THUNDER-RETURN' => 'Wait at least 30 minutes after the last thunder.',
+        'LIVE-ADVISORY' => 'Check PAGASA or your local disaster office for a current advisory naming your area.',
+        'LIVE-GO-BAG' => 'Drinking water, essential medicines, a flashlight and spare batteries.',
+        'LIVE-EVACUATION' => 'Follow the barangay’s route and leave promptly for the designated shelter.',
     ];
 
     $this->get(route('home'))->assertSeeText('Continue Previous Quiz');
@@ -99,7 +98,8 @@ test('current mode uses the selected locality without an archive and requests fr
     foreach ($attempt->questions as $question) {
         expect($question->choices[$question->correct_choice_index])->toBe($answers[$question->question_code])
             ->and(array_unique($question->choices))->toHaveCount(4)
-            ->and(array_unique($question->choice_points))->toHaveCount(4);
+            ->and(array_unique($question->choice_points))->toHaveCount(4)
+            ->and($question->choice_points[$question->correct_choice_index])->toBe(max($question->choice_points));
         $this->post(route('quiz.answer', $attempt->uuid), [
             'question_id' => $question->id,
             'choice' => $question->correct_choice_index,
@@ -107,15 +107,18 @@ test('current mode uses the selected locality without an archive and requests fr
     }
 
     $this->get(route('quiz.results', $attempt->uuid))->assertSeeText('Current Weather complete')
-        ->assertSeeText('Aaron Clerf')->assertSeeText('Weather data source');
+        ->assertSeeText('Aaron Clerf')->assertSeeText('Official safety guidance')
+        ->assertSee('https://www.weather.gov/safety/lightning-tips');
     $this->post(route('quiz.replay', $attempt->uuid))->assertStatus(303);
     $replay = QuizAttempt::latest('id')->firstOrFail();
-    $rain = $replay->questions->firstWhere('question_code', 'LIVE-PRECIPITATION');
+    $rain = $replay->questions->first();
 
     expect($replay->mode)->toBe(QuizAttempt::MODE_CURRENT)
         ->and($replay->location_id)->toBe($location->id)
-        ->and($rain->choices[$rain->correct_choice_index])->toBe('12.0 L')
-        ->and($attempt->fresh()->questions->firstWhere('question_code', 'LIVE-PRECIPITATION')->weather_context['measurements']['precipitation'])->toBe(0);
+        ->and($rain->question_code)->toBe('LIVE-RAIN-PLAN')
+        ->and($rain->scenario)->toContain('1.20 mm of recent precipitation')
+        ->and($rain->choices[$rain->correct_choice_index])->toBe('Check local road updates and choose a route that avoids the low spot if it is flooded.')
+        ->and($attempt->fresh()->questions->firstWhere('question_code', 'LIVE-RAIN-PLAN')->scenario)->toContain('no recent precipitation');
     Http::assertSentCount(2);
     Http::assertSent(fn ($request) => $request['latitude'] == 18.4693 &&
         $request['longitude'] == 122.1478 && $request['timezone'] === 'Asia/Manila' &&
@@ -202,20 +205,25 @@ test('unusable current weather is rejected instead of becoming a live quiz', fun
     match ($fault) {
         'stale' => $payload['current']['time'] = now()->timezone('Asia/Manila')->subHours(3)->format('Y-m-d\TH:i'),
         'future' => $payload['current']['time'] = now()->timezone('Asia/Manila')->addHour()->format('Y-m-d\TH:i'),
-        'missing' => $payload['current']['temperature_2m'] = null,
-        'units' => $payload['current_units']['wind_speed_10m'] = 'm/s',
-        'humidity' => $payload['current']['relative_humidity_2m'] = 120,
+        'missing' => $payload['current']['apparent_temperature'] = null,
+        'units' => $payload['current_units']['wind_gusts_10m'] = 'm/s',
+        'invalid rain' => $payload['current']['precipitation'] = -1,
     };
     Http::fake(['https://api.open-meteo.com/v1/forecast*' => Http::response($payload)]);
     expect(fn () => app(CurrentWeatherQuizService::class)->generate($this->location))->toThrow(CurrentWeatherUnavailable::class);
-})->with(['stale', 'future', 'missing', 'units', 'humidity']);
+})->with(['stale', 'future', 'missing', 'units', 'invalid rain']);
 
-test('current arithmetic uses the same rounded operands the player sees', function () {
+test('thunderstorms put shelter first in both modes', function (bool $currentOnly) {
     $payload = poffyCurrentWeatherPayload();
-    $payload['current']['temperature_2m'] = 30.04;
-    $payload['current']['apparent_temperature'] = 34.46;
+    $payload['current']['weather_code'] = 95;
+    $payload['current']['precipitation'] = 4;
+    $payload['current']['wind_gusts_10m'] = 45;
     Http::fake(['https://api.open-meteo.com/v1/forecast*' => Http::response($payload)]);
-    $question = app(CurrentWeatherQuizService::class)->generate($this->location)->first();
-    expect($question['scenario'])->toContain('30.0°C', '34.5°C')
-        ->and($question['choices'][$question['correct_index']]['text'])->toBe('4.5 °C');
-});
+    $questions = app(CurrentWeatherQuizService::class)->generate($this->location, $currentOnly);
+    $question = $questions->first();
+
+    expect($questions)->toHaveCount($currentOnly ? 10 : 3)
+        ->and($question['code'])->toBe('LIVE-THUNDER-SHELTER')
+        ->and($question['scenario'])->toContain('model indicates a thunderstorm')
+        ->and($question['choices'][$question['correct_index']]['text'])->toBe('Inside the nearby school building.');
+})->with([true, false]);

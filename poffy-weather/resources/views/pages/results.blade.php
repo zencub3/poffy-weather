@@ -55,7 +55,12 @@
         @endif
 
         <section class="review" aria-labelledby="review-title">
-            <div class="section-heading"><h2 id="review-title">Review your answers</h2></div>
+            <div class="section-heading">
+                <h2 id="review-title">Review your answers</h2>
+                @if ($attempt->questions->contains(fn ($question) => $question->weather_context['preparedness'] ?? false))
+                    <p>Current estimates from <a class="underline underline-offset-2" href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
+                @endif
+            </div>
             <ol class="review-list">
                 @foreach ($attempt->questions as $question)
                     <li>
@@ -79,7 +84,7 @@
                                 <div class="review-foot">
                                     <strong>{{ $question->pointsForChoice($question->selected_choice_index) }} / {{ $question->maximumPoints() }} points earned</strong>
                                     @if ($question->source_url)
-                                        <a href="{{ $question->source_url }}" target="_blank" rel="noopener noreferrer">Weather data source <span aria-hidden="true">↗</span></a>
+                                        <a href="{{ $question->source_url }}" target="_blank" rel="noopener noreferrer">{{ ($question->weather_context['preparedness'] ?? false) ? 'Official safety guidance' : 'Weather data source' }} <span aria-hidden="true">↗</span></a>
                                     @endif
                                 </div>
                             </div>

@@ -11,120 +11,245 @@ use Throwable;
 
 class CurrentWeatherQuizService
 {
-    private const BASE_VARIABLES = [
-        'temperature_2m' => ['°C', -100, 80],
+    private const VARIABLES = [
         'apparent_temperature' => ['°C', -150, 150],
-        'relative_humidity_2m' => ['%', 0, 100],
-        'wind_speed_10m' => ['km/h', 0, 500],
+        'precipitation' => ['mm', 0, 500],
+        'wind_gusts_10m' => ['km/h', 0, 500],
+        'weather_code' => ['wmo code', 0, 99],
     ];
 
-    private const EXTRA_VARIABLES = [
-        'dew_point_2m' => ['°C', -100, 80],
-        'cloud_cover' => ['%', 0, 100],
-        'wind_gusts_10m' => ['km/h', 0, 500],
-        'precipitation' => ['mm', 0, 500],
-        'pressure_msl' => ['hPa', 800, 1150],
-        'visibility' => ['m', 0, INF],
-        'wind_direction_10m' => ['°', 0, 360],
-    ];
+    private const HEAT_GUIDANCE = 'https://armm.doh.gov.ph/images/HealthProgram_ICON/Philippine-Health-Advisories.pdf#page=83';
+
+    private const LIGHTNING_GUIDANCE = 'https://www.weather.gov/safety/lightning-tips';
+
+    private const LOCAL_ADVISORIES = 'https://www.pagasa.dost.gov.ph/regional-forecast/nlprsd';
+
+    private const LOCAL_PREPAREDNESS = 'https://www.cdrrmo.baguio.gov.ph/advisory/hazards';
+
+    private const FLOOD_AND_GO_BAG = 'https://quezoncity.gov.ph/departments/quezon-city-disaster-risk-reduction-management-office/';
 
     public function generate(Location $location, bool $currentOnly = false): Collection
     {
-        $variables = $currentOnly ? self::BASE_VARIABLES + self::EXTRA_VARIABLES : self::BASE_VARIABLES;
+        [$current, $time] = $this->fetchCurrentWeather($location);
+        $feelsLike = number_format($current['apparent_temperature'], 1);
+        $rain = (float) $current['precipitation'];
+        $gust = number_format($current['wind_gusts_10m'], 1);
+        $thunderstorm = in_array((int) $current['weather_code'], [95, 96, 99], true);
+        $heat = $current['apparent_temperature'] >= 32;
 
+        $prefix = "Open-Meteo estimate for {$location->name}, ".$time->format('M j, Y, g:i A').' (Asia/Manila). ';
+        $context = [
+            'kind' => 'current',
+            'preparedness' => true,
+            'measured_at' => $time->toIso8601String(),
+            'fetched_at' => now()->toIso8601String(),
+            'measurements' => $current,
+        ];
+
+        $rainQuestion = $rain > 0
+            ? $this->question('LIVE-RAIN-PLAN', 'rainfall',
+                'The model reports '.number_format($rain, 2).' mm of recent precipitation. Your usual walk home goes through a low spot. What should you do before leaving?',
+                [
+                    'Check local road updates and choose a route that avoids the low spot if it is flooded.',
+                    'Wait inside for the rain to ease, then take the usual route.',
+                    'Wear rain boots and ask a friend to walk the usual route with you.',
+                    'Take the shortcut through the low spot to spend less time outside.',
+                ],
+                'Rain can stop while a road is still flooded. Check current conditions and stay out of flooded roads.',
+                self::FLOOD_AND_GO_BAG)
+            : $this->question('LIVE-RAIN-PLAN', 'rainfall',
+                'The model reports no recent precipitation. You have an outdoor activity later. What should you do before leaving?',
+                [
+                    'Check the latest local forecast and decide where to go if the weather changes.',
+                    'Bring a raincoat and keep the original plan for now.',
+                    'Ask someone nearby if it looks like rain.',
+                    'Leave the rain gear at home because the last update was dry.',
+                ],
+                'A dry update describes one time and place. Check the forecast for the hours you will be out and plan where you can shelter.',
+                self::LOCAL_ADVISORIES);
+
+        $heatQuestion = $this->question('LIVE-HEAT-PLAN', 'heat',
+            "The model says it feels like {$feelsLike}°C. ".($heat
+                ? 'Your friends want to play a long game outdoors. Which plan is safest in the heat?'
+                : 'You are planning an outdoor game later. What should you do if it feels hotter by game time?'),
+            [
+                'Move the game to a cooler time or an indoor space and bring water.',
+                'Keep the same time, bring water and take breaks in the shade.',
+                'Wear a hat and play at the usual time with one water break.',
+                'Keep the full game outdoors and save the water break for afterward.',
+            ],
+            'Moving hard exercise to a cooler time reduces heat exposure. Bring water and take shaded breaks before you overheat.',
+            self::HEAT_GUIDANCE);
+
+        $windQuestion = $this->question('LIVE-WIND-PLAN', 'strong_wind',
+            "The modeled gust is {$gust} km/h. If stronger winds are expected later, what should you do with loose items outside while it is still safe?",
+            [
+                'Bring light items indoors and secure what you cannot move.',
+                'Move light items against a wall and leave heavier ones where they are.',
+                'Put the loose items under the porch roof.',
+                'Leave the items out and bring them in once the wind picks up.',
+            ],
+            'Bring in or secure loose objects before strong winds arrive. Once winds are strong, stay indoors.',
+            self::LOCAL_PREPAREDNESS);
+
+        $lightningQuestion = $this->question('LIVE-THUNDER-SHELTER', 'rainfall',
+            ($thunderstorm ? 'The model indicates a thunderstorm. ' : 'Imagine a storm develops after this update. ').
+                'You hear thunder during an outdoor game. Where should you go right away?',
+            [
+                'Inside the nearby school building.',
+                'Under the open-sided court roof.',
+                'Under a large tree near the field.',
+                'Stay on the field and check the weather on your phone.',
+            ],
+            'Go into a sturdy enclosed building as soon as you hear thunder. An open shelter or tree leaves you exposed to lightning.',
+            self::LIGHTNING_GUIDANCE);
+
+        $first = match (true) {
+            $thunderstorm => $lightningQuestion,
+            $current['wind_gusts_10m'] >= 35 => $windQuestion,
+            $rain > 0 => $rainQuestion,
+            $heat => $heatQuestion,
+            default => $rainQuestion,
+        };
+
+        $questions = collect([$rainQuestion, $heatQuestion, $thunderstorm ? $lightningQuestion : $windQuestion]);
+
+        if ($currentOnly) {
+            $questions = $questions->concat([
+                $thunderstorm ? $windQuestion : $lightningQuestion,
+                $this->question('LIVE-FLOODED-ROAD', 'rainfall',
+                    'Floodwater covers your usual route home, but you know a dry route. What should you do?',
+                    [
+                        'Turn back and take a safe route that avoids the floodwater.',
+                        'Wait away from the water and see if the road clears.',
+                        'Follow the route of someone who has already crossed.',
+                        'Cross at the edge where the water looks shallow.',
+                    ],
+                    'Floodwater can hide holes or have a stronger current than it appears. Keep out of it and use a safe route.',
+                    self::FLOOD_AND_GO_BAG),
+                $this->question('LIVE-HEAT-WATER', 'heat',
+                    "The model says it feels like {$feelsLike}°C. Which water plan is best for a long outdoor walk?",
+                    [
+                        'Bring water and take regular drink breaks along the way.',
+                        'Bring water and take one scheduled break halfway.',
+                        'Bring water but wait until you feel thirsty to drink.',
+                        'Plan to buy a drink after arriving.',
+                    ],
+                    'Drink water throughout the walk. Regular breaks help you stay hydrated before you feel thirsty.',
+                    self::HEAT_GUIDANCE),
+                $this->question('LIVE-THUNDER-RETURN', 'rainfall',
+                    'If you took shelter during a thunderstorm and the rain stops, when can you go back outside to play?',
+                    [
+                        'Wait at least 30 minutes after the last thunder.',
+                        'Wait until the rain stops and the clouds start to clear.',
+                        'Go out when the court dries enough to use.',
+                        'Resume as soon as the rain lets up.',
+                    ],
+                    'Lightning can still strike after rain stops. Stay inside for at least 30 minutes after the last thunder.',
+                    self::LIGHTNING_GUIDANCE),
+                $this->question('LIVE-ADVISORY', 'general',
+                    'A friend sends a weather screenshot with no date. How can you check whether an advisory applies to your area now?',
+                    [
+                        'Check PAGASA or your local disaster office for a current advisory naming your area.',
+                        'Check the latest general weather story for the province.',
+                        'Ask your friend when the screenshot was shared.',
+                        'Go by the screenshot if it shows familiar places.',
+                    ],
+                    'Official advisories name the affected areas and show when they were issued. Check both before acting or sharing.',
+                    self::LOCAL_ADVISORIES),
+                $this->question('LIVE-GO-BAG', 'general',
+                    'If storms could cause a power outage and someone at home takes daily medicine, which group of items should go in your emergency bag first?',
+                    [
+                        'Drinking water, essential medicines, a flashlight and spare batteries.',
+                        'Drinking water, a flashlight, spare batteries and a raincoat.',
+                        'A raincoat, a phone charger and a change of clothes.',
+                        'A change of clothes, a school notebook and snacks.',
+                    ],
+                    'Pack essentials you can use without power. Keep drinking water, medicines you need and a working light easy to grab.',
+                    self::FLOOD_AND_GO_BAG),
+                $this->question('LIVE-EVACUATION', 'rainfall',
+                    'If your barangay tells your street to evacuate because of rising water, what should you do?',
+                    [
+                        'Follow the barangay’s route and leave promptly for the designated shelter.',
+                        'Pack a few more belongings and then head to the designated shelter.',
+                        'Wait for a neighbor to confirm the instruction in person.',
+                        'Stay until you see water entering your home.',
+                    ],
+                    'Leave promptly when officials tell you to evacuate. Waiting can allow rising water to cut off safe routes.',
+                    self::LOCAL_PREPAREDNESS),
+            ]);
+        }
+
+        return collect([$first])->concat($questions->where('code', '!=', $first['code'])->shuffle())
+            ->map(function (array $question) use ($prefix, $context) {
+                $question['scenario'] = $prefix.$question['scenario'];
+                $question['weather_context'] = $context;
+
+                return $question;
+            })->values();
+    }
+
+    private function fetchCurrentWeather(Location $location): array
+    {
         try {
             if ($location->latitude === null || $location->longitude === null || abs($location->latitude) > 90 || abs($location->longitude) > 180) {
                 throw new CurrentWeatherUnavailable('The locality has no valid coordinates.');
             }
+
             $response = Http::timeout(config('services.open_meteo.timeout', 15))
                 ->get(config('services.open_meteo.current_url'), [
                     'latitude' => $location->latitude,
                     'longitude' => $location->longitude,
-                    'current' => implode(',', array_keys($variables)),
-                    'temperature_unit' => 'celsius', 'wind_speed_unit' => 'kmh', 'timezone' => 'Asia/Manila',
+                    'current' => implode(',', array_keys(self::VARIABLES)),
+                    'temperature_unit' => 'celsius',
+                    'wind_speed_unit' => 'kmh',
                     'precipitation_unit' => 'mm',
+                    'timezone' => 'Asia/Manila',
                     'forecast_days' => 1,
                 ])->throw();
+
             $current = $response->json('current');
             $units = $response->json('current_units');
-            foreach ($variables as $field => [$unit, $min, $max]) {
+
+            foreach (self::VARIABLES as $field => [$unit, $min, $max]) {
                 $value = $current[$field] ?? null;
-                if (! is_numeric($value) || ! is_finite((float) $value) || ($units[$field] ?? null) !== $unit) {
-                    throw new CurrentWeatherUnavailable('Current weather measurements are incomplete.');
-                }
-                if ($value < $min || $value > $max) {
-                    throw new CurrentWeatherUnavailable('Current weather measurements are invalid.');
+                if (! is_numeric($value) || ! is_finite((float) $value) || ($units[$field] ?? null) !== $unit || $value < $min || $value > $max) {
+                    throw new CurrentWeatherUnavailable("Open-Meteo returned an invalid {$field} value.");
                 }
             }
+
             $date = CarbonImmutable::createFromFormat('!Y-m-d\TH:i', $current['time'] ?? '', 'Asia/Manila');
-            if (! $date || $date->format('Y-m-d\TH:i') !== $current['time'] || ($response->json('timezone') !== 'Asia/Manila') || $date->lt(now()->subMinutes(90)) || $date->gt(now()->addMinutes(15))) {
+            if (! $date || $date->format('Y-m-d\TH:i') !== $current['time'] || $response->json('timezone') !== 'Asia/Manila' || $date->lt(now()->subMinutes(90)) || $date->gt(now()->addMinutes(15))) {
                 throw new CurrentWeatherUnavailable('Current weather is out of date.');
             }
+
+            return [$current, $date];
         } catch (Throwable $exception) {
             throw new CurrentWeatherUnavailable('The latest weather update is unavailable. Please try starting the round again shortly.', previous: $exception);
         }
-
-        $time = $date->format('M j, Y, g:i A').' (Asia/Manila)';
-        $operands = array_map(fn ($value) => round((float) $value, 1), array_intersect_key($current, $variables));
-        $temperature = $this->format($operands['temperature_2m']);
-        $apparent = $this->format($operands['apparent_temperature']);
-        $humidity = $this->format($operands['relative_humidity_2m']);
-        $wind = $this->format($operands['wind_speed_10m']);
-        $prefix = "Open-Meteo update for {$location->name} at {$time}. ";
-        $context = ['kind' => 'current', 'measured_at' => $date->toIso8601String(), 'fetched_at' => now()->toIso8601String(), 'measurements' => $current, 'quiz_values' => $operands];
-
-        $questions = collect([
-            $this->question('LIVE-TEMP', 'heat', $prefix."Air temperature is {$temperature}°C and apparent temperature is {$apparent}°C. What is apparent temperature minus air temperature, rounded to one decimal?", round($operands['apparent_temperature'] - $operands['temperature_2m'], 1), '°C', 0.5, null, "Subtract {$temperature} from {$apparent}. A negative answer means the apparent temperature is lower.", $context, 'hard'),
-            $this->question('LIVE-HUMIDITY', 'general', $prefix."Relative humidity is {$humidity}%. How many percentage points below 100% is that?", round(100 - $operands['relative_humidity_2m'], 1), 'percentage points', 1, [0, 100], "Subtract {$humidity} from 100. This is a difference in percentage points, not a percentage change.", $context, $currentOnly ? 'easy' : 'hard'),
-            $this->question('LIVE-WIND', 'strong_wind', $prefix."Wind speed is {$wind} km/h. Approximately how many meters per second is that, rounded to one decimal? (1 m/s = 3.6 km/h.)", round($operands['wind_speed_10m'] / 3.6, 1), 'm/s', 0.5, [0, INF], "Divide {$wind} by 3.6 to convert km/h to m/s.", $context, 'hard'),
-        ]);
-
-        if (! $currentOnly) {
-            return $questions;
-        }
-
-        $dewPoint = $this->format($operands['dew_point_2m']);
-        $cloud = $this->format($operands['cloud_cover']);
-        $gust = $this->format($operands['wind_gusts_10m']);
-        $pressure = $this->format($operands['pressure_msl']);
-        $direction = $this->format($operands['wind_direction_10m']);
-
-        return $questions->concat([
-            $this->question('LIVE-DEW-POINT', 'heat', $prefix."The air is {$temperature}°C and the dew point is {$dewPoint}°C. How many degrees does the air temperature exceed the dew point by? Use a negative value if the air temperature is lower.", round($operands['temperature_2m'] - $operands['dew_point_2m'], 1), '°C', 0.5, null, "Subtract the dew point ({$dewPoint}°C) from the air temperature ({$temperature}°C). A smaller gap means the air is closer to saturation.", $context),
-            $this->question('LIVE-CLOUD', 'general', $prefix."Modeled cloud cover is {$cloud}%. What percentage of the sky is estimated to be free of clouds?", round(100 - $operands['cloud_cover'], 1), '%', 1, [0, 100], "Subtract the cloud cover ({$cloud}%) from 100%.", $context, 'easy'),
-            $this->question('LIVE-GUST', 'strong_wind', $prefix."The wind speed is {$wind} km/h and the reported gust is {$gust} km/h. What is the difference between these speeds?", round(abs($operands['wind_gusts_10m'] - $operands['wind_speed_10m']), 1), 'km/h', 1, [0, INF], "Subtract the smaller speed from the larger. A gust describes a short peak in wind speed.", $context),
-            $this->question('LIVE-PRECIPITATION', 'rainfall', $prefix."The model reports {$this->format($operands['precipitation'])} mm of precipitation. If that depth fell evenly over 10 m², how many liters would it equal? (1 mm over 1 m² equals 1 liter.)", $operands['precipitation'] * 10, 'L', max(0.5, round($operands['precipitation'] * 0.6, 1)), [0, INF], 'Multiply the depth in millimeters by the area in square meters to get the volume in liters.', $context),
-            $this->question('LIVE-PRESSURE', 'general', $prefix."The model’s sea-level pressure is {$pressure} hPa. What is that in kilopascals, rounded to one decimal? (1 kPa = 10 hPa.)", round($operands['pressure_msl'] / 10, 1), 'kPa', 0.3, [0, INF], "Divide {$pressure} by 10 to convert hPa to kPa.", $context),
-            $this->question('LIVE-VISIBILITY', 'general', $prefix."The model estimates visibility at {$this->format($operands['visibility'])} m. How far is that in kilometers, rounded to one decimal?", round($operands['visibility'] / 1000, 1), 'km', max(0.5, round($operands['visibility'] / 20000, 1)), [0, INF], 'Divide the visibility in meters by 1,000 to get kilometers.', $context),
-            $this->question('LIVE-BEARING', 'strong_wind', $prefix."The reported wind direction is {$direction}°. What is the smaller angle between that bearing and due north (0° or 360°)?", round(min($operands['wind_direction_10m'], 360 - $operands['wind_direction_10m']), 1), '°', 2, [0, 180], "Compare {$direction}° with 360° minus {$direction}°. Use the smaller angle.", $context, 'hard'),
-        ])->shuffle()->values();
     }
 
-    private function question(string $code, string $category, string $scenario, float $target, string $unit, float $step, ?array $bounds, string $explanation, array $context, string $difficulty = 'medium'): array
+    // Choices are authored from most protective to least protective.
+    private function question(string $code, string $category, string $scenario, array $actions, string $explanation, string $source): array
     {
-        $values = [$target];
-        foreach ([1, 3, 6] as $distance) {
-            $offset = $distance * $step * (random_int(0, 1) ? 1 : -1);
-            $candidate = $target + $offset;
-            if ($bounds && ($candidate < $bounds[0] || $candidate > $bounds[1])) {
-                $candidate = $target - $offset;
-            }
-            $values[] = round($candidate, 1);
-        }
-        $choices = collect($values)->map(fn ($value, $index) => ['id' => $index, 'text' => $this->format($value).' '.$unit, 'value' => $value])->shuffle()->values()->all();
-        $correctIndex = array_search(0, array_column($choices, 'id'), true);
+        $ratings = [100, 65, 40, 0];
+        $choices = collect($actions)->map(fn ($action, $index) => [
+            'id' => $index,
+            'text' => $action,
+            'closeness' => $ratings[$index],
+        ])->shuffle()->values();
 
         return [
-            'id' => null, 'code' => $code, 'category' => $category, 'difficulty' => $difficulty,
-            'scenario' => $scenario, 'explanation' => $explanation.' The answer is '.$this->format($target).' '.$unit.'.',
-            'choices' => $choices, 'correct_index' => $correctIndex,
-            'closeness' => app(ChoicePointsService::class)->numerical(array_column($choices, 'value'), $correctIndex),
-            'source_url' => 'https://open-meteo.com/en/docs', 'weather_context' => $context,
+            'id' => null,
+            'code' => $code,
+            'category' => $category,
+            'difficulty' => 'easy',
+            'scenario' => $scenario,
+            'explanation' => $explanation,
+            'choices' => $choices->map(fn ($choice) => ['id' => $choice['id'], 'text' => $choice['text']])->all(),
+            'correct_index' => $choices->search(fn ($choice) => $choice['id'] === 0),
+            'closeness' => $choices->pluck('closeness')->all(),
+            'source_url' => $source,
         ];
-    }
-
-    private function format(float $value): string
-    {
-        return number_format($value, 1, '.', '');
     }
 }

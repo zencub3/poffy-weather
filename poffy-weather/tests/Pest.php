@@ -54,11 +54,18 @@ function poffyCurrentWeatherPayload(): array
 {
     return [
         'timezone' => 'Asia/Manila',
-        'current_units' => ['temperature_2m' => '°C', 'apparent_temperature' => '°C', 'relative_humidity_2m' => '%', 'wind_speed_10m' => 'km/h'],
+        'current_units' => [
+            'apparent_temperature' => '°C',
+            'precipitation' => 'mm',
+            'wind_gusts_10m' => 'km/h',
+            'weather_code' => 'wmo code',
+        ],
         'current' => [
             'time' => now()->timezone('Asia/Manila')->floorMinutes(15)->format('Y-m-d\TH:i'),
-            'temperature_2m' => 30.0, 'apparent_temperature' => 34.5,
-            'relative_humidity_2m' => 80, 'wind_speed_10m' => 18.0,
+            'apparent_temperature' => 34.5,
+            'precipitation' => 0,
+            'wind_gusts_10m' => 25,
+            'weather_code' => 3,
         ],
     ];
 }

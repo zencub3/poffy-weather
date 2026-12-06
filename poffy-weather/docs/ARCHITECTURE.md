@@ -43,8 +43,9 @@ No sign-up or collection of a player's precise GPS location is required.
    questions, filling from available questions when a level is exhausted.
 4. Request the latest modeled weather once for the selected locality. Reject stale,
    incomplete, invalid-unit or failed responses; preserve the unfinished game on failure.
-5. Append three current-weather questions for Mixed, or generate all ten from
-   the same update for Current Weather. Randomize choice positions.
+5. Append three preparedness scenarios for Mixed, or use preparedness scenarios
+   for all ten Current Weather questions. Lead with the scenario most relevant
+   to the model update and shuffle the remaining questions and answer positions.
 6. Calculate numerical closeness by absolute error; use authored conceptual credit
    ratings otherwise. Assign distinct random points while preserving closeness order.
 7. Save all ten snapshots and point maps atomically. Never reroll them on resume.

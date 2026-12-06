@@ -24,9 +24,10 @@ Show the locality selector and one dated archive question.
 
 ## 4. A round combines history with the latest update
 
-Seven historical questions are followed by three current-weather questions. A
-new play requests current data for the selected locality. Weather timestamps,
-operands and saved choices make the round reproducible when resumed.
+Mixed follows seven historical questions with three practical weather safety
+decisions. Current Weather uses ten preparedness scenarios. Each new play gets a
+local Open-Meteo update and puts the most relevant scenario first. Results explain
+what to do and give players an official guidance link.
 
 ## 5. Closer answers earn more points
 

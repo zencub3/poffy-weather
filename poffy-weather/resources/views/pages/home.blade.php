@@ -13,7 +13,7 @@
         <div class="hero-content">
             <p class="hero-kicker">Small paws. Big weather wisdom.</p>
             <h1 id="hero-title">Poffy<span aria-hidden="true">.</span></h1>
-            <p class="hero-description">Take on Cagayan’s weather quiz. Answer ten questions and earn your cat rank.</p>
+            <p class="hero-description">Practice safer choices for Cagayan’s weather. Answer ten questions and earn your cat rank.</p>
 
             @if (session('notice'))
                 <p class="notice" role="status">{{ session('notice') }}</p>
@@ -32,7 +32,7 @@
                         <label class="mode-option">
                             <input type="radio" name="mode" value="current" @checked($selectedMode === 'current')
                                 @disabled($locations->isEmpty())>
-                            <span><strong>Current Weather</strong><small>10 from the latest update</small></span>
+                            <span><strong>Current Weather</strong><small>10 safety scenarios</small></span>
                         </label>
                     </fieldset>
                     @error('mode')

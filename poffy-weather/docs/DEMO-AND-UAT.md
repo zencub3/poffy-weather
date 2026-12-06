@@ -7,12 +7,13 @@
 2. Show the five supplied cat portraits and the perfect-score requirement for Aaron Clerf.
 3. Choose Aparri and start a Mixed game. Explain the seven archive / three latest split.
 4. Show a dated historical measurement. Select an answer and demonstrate progress.
-5. Reach Part 2. Point out the Asia/Manila timestamp and the provided live operands.
+5. Reach Part 2. Point out the Asia/Manila timestamp and the local safety decision.
 6. Finish. Compare accuracy, randomized raw points and normalized closeness score.
 7. Show the earned cat, explanations, source links and three dated local fun facts.
 8. Replay to demonstrate refreshed current data and preference for unseen templates.
 9. Return home, choose a locality and select Current Weather. Show the local
-   Open-Meteo timestamp on the first of ten current-weather questions.
+   Open-Meteo timestamp on the first of ten safety scenarios. Show an answer
+   explanation and its official guidance link in the results.
 
 Before presenting, check network access to Open-Meteo. A provider outage produces
 a retry message; do not substitute fictional live data for the demonstration.

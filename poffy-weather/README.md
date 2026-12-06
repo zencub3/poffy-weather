@@ -173,11 +173,13 @@ and pull requests.
 
 Starting or replaying a round requests the latest modeled weather for the selected
 locality from [Open-Meteo](https://open-meteo.com/en/docs). Mixed uses that
-timestamped update for three questions. Current Weather also uses it for
-questions on dew point, cloud cover, gusts, precipitation, pressure, visibility,
-and wind direction. Prompts provide the relevant estimates and conversion
-factors. A replay keeps the same mode and location and requests a new update.
-Open-Meteo can return the same values within its refresh interval.
+timestamped update for three practical safety questions. Current Weather uses
+the same update for ten short scenarios about heat, rain, wind, lightning,
+flooded routes, and family preparedness. The first scenario reflects the modeled
+conditions. Other scenarios can ask what to do if conditions change. Results
+explain the safest action and link to official guidance. A replay keeps the same
+mode and location and requests a new update. Open-Meteo can return the same values
+within its refresh interval.
 
 Current data must have the expected units and a recent Asia/Manila timestamp.
 An unavailable, incomplete, or stale response gives a retry message and preserves
@@ -194,9 +196,9 @@ New answer choices receive distinct saved point values from these bands:
 | Farther away (rating 0–29) | 11–29 |
 
 Numerical closeness uses absolute distance from the correct rounded value relative
-to the most distant offered answer. Conceptual historical questions have authored
-partial-credit ratings in the bank. Randomization preserves their ordering: a
-closer answer always earns more than a farther answer within the same question.
+to the most distant offered answer. Historical conceptual answers and current
+preparedness choices use authored ratings. Preparedness choices award the most
+points to the most protective action and partial credit for less complete choices.
 Equally close alternatives can earn different values within their shared band.
 None of the new answered-choice awards are 0 or 10.
 

@@ -7,7 +7,7 @@
 | PSGC | `https://psgc.cloud/api/municipalities` and `/cities`; select Cagayan prefix `02015`, deduplicate codes and sort names | Validated list cached for 24 hours; timeouts, retries and response validation; bundled locality seed permits local setup |
 | Geocoding | Open-Meteo geocoding search; match Philippine Cagayan locations and valid coordinates | Interactive `locations:map` reviews candidates before saving; never overwrite verified coordinates automatically |
 | Historical weather | `https://archive-api.open-meteo.com/v1/archive`; daily values, Asia/Manila, °C / mm / km/h, 2021–2025 | Validate complete dates and field lengths; store unique location/date rows atomically; sync skips complete localities unless `--force` |
-| Current weather | `https://api.open-meteo.com/v1/forecast`; air/apparent temperature, humidity and wind speed for Mixed. Current Weather also requests dew point, cloud cover, gusts, precipitation, sea-level pressure, visibility, and wind direction | New request per play; timestamp and units validated; frozen round snapshot prevents refresh changes; failures return a retry message |
+| Current weather | `https://api.open-meteo.com/v1/forecast`; apparent temperature, precipitation, wind gusts and a WMO weather code for both modes | New request per play; timestamp and units validated; saved rounds keep their weather snapshot; failures return a retry message |
 
 Sources: [Open-Meteo archive](https://open-meteo.com/en/docs/historical-weather-api),
 [Open-Meteo current](https://open-meteo.com/en/docs), [PSGC API](https://psgc.cloud/api).
@@ -34,7 +34,13 @@ maximum gust cannot be substituted for short-duration rainfall warnings or cyclo
 sustained-wind classification. The app therefore shows numerical observations and
 modeled archive extremes rather than assigning official disaster warnings.
 
-The question bank assesses evidence, units, interpretation and what the data cannot
-establish. Static emergency-action practice was removed at the user's request.
-The footer directs users to official weather and local disaster advisories during
-an emergency. This review is not a certification by PAGASA or an external expert.
+Historical questions assess evidence, units, and interpretation. Current questions
+use the local estimate to choose and frame short preparedness scenarios. The app
+uses model values to order the scenarios, and official advisories give players
+the current warning information. Each result explanation links to its guidance.
+
+- Heat and hydration. [Department of Health health advisories](https://armm.doh.gov.ph/images/HealthProgram_ICON/Philippine-Health-Advisories.pdf#page=83)
+- Thunder and shelter. [National Weather Service lightning safety](https://www.weather.gov/safety/lightning-tips)
+- Local weather advisories. [PAGASA Northern Luzon forecast](https://www.pagasa.dost.gov.ph/regional-forecast/nlprsd)
+- Wind preparation and evacuation. [Baguio City disaster preparedness](https://www.cdrrmo.baguio.gov.ph/advisory/hazards)
+- Flooded roads and emergency supplies. [Quezon City disaster preparedness](https://quezoncity.gov.ph/departments/quezon-city-disaster-and-risk-reduction-management-office/)

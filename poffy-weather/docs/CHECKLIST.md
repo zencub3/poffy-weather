@@ -6,7 +6,7 @@ Checked items mean code, data, tests or supporting documents exist. They do not 
 
 ## Scope and evidence
 
-- Current app: seven historical + three latest-weather questions, preserving the previous requests to remove static practice and use closeness-based randomized points.
+- Current app: Mixed has seven historical questions and three local preparedness scenarios. Current Weather has ten preparedness scenarios. Both use closeness-based randomized points.
 - Five supplied photographs are used unchanged as rank portraits, with CSS framing and rotation. Aaron Clerf remains the perfect-score rank.
 - Archive audit: 52,954 daily records across all 29 localities, 2021–2025; each locality has 1,826 dates. The database is local and ignored by Git.
 - Automated suite: 89 passing tests. API mocks test edge cases; earlier live imports verify actual archive coverage.
