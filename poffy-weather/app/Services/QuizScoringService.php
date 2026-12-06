@@ -20,13 +20,13 @@ class QuizScoringService
             $attempt->refresh();
             $question = $attempt->questions->firstWhere('answered_at', null);
 
-            if ($attempt->status !== 'in_progress' || $question?->id !== $questionId) {
+            if ($attempt->status !== 'in_progress' || $attempt->isExpired() || $question?->id !== $questionId) {
                 throw ValidationException::withMessages([
                     'answer' => 'This question is no longer current. Check your saved progress and try again.',
                 ])->redirectTo(route('quiz.show', $attempt->uuid));
             }
 
-            if (!array_key_exists($choice, $question->choices)) {
+            if (! array_key_exists($choice, $question->choices)) {
                 throw ValidationException::withMessages([
                     'answer' => 'Choose one of the answers shown.',
                 ])->redirectTo(route('quiz.show', $attempt->uuid));
@@ -44,7 +44,7 @@ class QuizScoringService
 
             $attempt->update([
                 'correct_answers' => $correct,
-                'score' => $correct * 10,
+                'score' => (int) floor($attempt->earnedPoints() * 100 / max(1, $attempt->possiblePoints())),
                 'status' => $completed ? 'completed' : 'in_progress',
                 'completed_at' => $completed ? $answeredAt : null,
             ]);

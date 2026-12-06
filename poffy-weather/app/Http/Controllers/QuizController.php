@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\CurrentWeatherUnavailable;
 use App\Exceptions\InsufficientQuizQuestions;
 use App\Models\Location;
 use App\Models\QuizAttempt;
@@ -9,9 +10,11 @@ use App\Models\WeatherRecord;
 use App\Services\QuizAttemptService;
 use App\Services\QuizScoringService;
 use App\Services\WeatherAnalysisService;
+use App\Services\WeatherFunFactService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Validation\Rule;
 
 class QuizController extends Controller
 {
@@ -29,7 +32,9 @@ class QuizController extends Controller
             ->first();
 
         return response()->view('pages.home', [
-            'locations' => Location::query()->orderBy('name')->get(['id', 'name']),
+            'locations' => Location::query()->whereHas('weatherRecords', fn ($query) => $query
+                ->whereBetween('date', [WeatherAnalysisService::START_DATE, WeatherAnalysisService::END_DATE]))
+                ->orderBy('name')->get(['id', 'name']),
             'currentAttempt' => $this->attempts->currentAttempt($this->attempts->playerToken()),
             'draftsAllowed' => $this->draftsAllowed(),
             'coverage' => $coverage,
@@ -38,7 +43,7 @@ class QuizController extends Controller
 
     public function start(Request $request): RedirectResponse
     {
-        $data = $request->validate(['location_id' => ['required', 'integer', 'exists:locations,id']]);
+        $data = $request->validate(['location_id' => ['required', 'integer', Rule::exists('locations', 'id')->where('province', 'Cagayan')]]);
 
         return $this->startAt(Location::findOrFail($data['location_id']), 'home');
     }
@@ -46,6 +51,12 @@ class QuizController extends Controller
     public function show(string $uuid): Response|RedirectResponse
     {
         $attempt = $this->ownedAttempt($uuid);
+
+        if ($attempt->isExpired()) {
+            $attempt->update(['status' => 'abandoned']);
+
+            return to_route('home')->with('notice', 'A new Philippine day has begun. Start a fresh weather round.');
+        }
 
         if ($attempt->isCompleted()) {
             return to_route('quiz.results', $uuid);
@@ -65,6 +76,7 @@ class QuizController extends Controller
             'position' => $question->position,
             'answered' => $attempt->questions->whereNotNull('answered_at')->count(),
             'question' => $question->only(['id', 'category', 'difficulty', 'scenario', 'choices']),
+            'section' => $question->weather_context['kind'] ?? 'historical',
         ])->header('Cache-Control', 'private, no-store');
     }
 
@@ -85,13 +97,15 @@ class QuizController extends Controller
     {
         $attempt = $this->ownedAttempt($uuid);
 
-        if (!$attempt->isCompleted()) {
+        if (! $attempt->isCompleted()) {
             return to_route('quiz.show', $uuid);
         }
 
         return response()->view('pages.results', [
             'attempt' => $attempt,
             'rank' => $this->scoring->rank($attempt->score),
+            'rankProfile' => collect(config('ranks'))->firstWhere('name', $this->scoring->rank($attempt->score)),
+            'funFacts' => app(WeatherFunFactService::class)->forLocation($attempt->location),
         ])->header('Cache-Control', 'private, no-store');
     }
 
@@ -99,7 +113,7 @@ class QuizController extends Controller
     {
         $attempt = $this->ownedAttempt($uuid);
 
-        if (!$attempt->isCompleted()) {
+        if (! $attempt->isCompleted()) {
             return to_route('quiz.show', $uuid);
         }
 
@@ -118,10 +132,13 @@ class QuizController extends Controller
     {
         try {
             $attempt = $this->attempts->start($location, $this->attempts->playerToken(), $this->draftsAllowed());
+        } catch (CurrentWeatherUnavailable $exception) {
+            return to_route($returnRoute, $parameters)->withInput(['location_id' => $location->id])
+                ->withErrors(['location_id' => $exception->getMessage()]);
         } catch (InsufficientQuizQuestions) {
             return to_route($returnRoute, $parameters)
                 ->withInput(['location_id' => $location->id])
-                ->withErrors(['location_id' => 'There are fewer than 10 playable questions for this locality. Try another locality or check back when more questions are available.']);
+                ->withErrors(['location_id' => 'This locality does not yet have enough historical weather data for a ten-question round. Choose another locality or try again after its data is loaded.']);
         }
 
         return to_route('quiz.show', $attempt->uuid, 303);

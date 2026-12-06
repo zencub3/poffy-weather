@@ -2,7 +2,7 @@
 
 Poffy is a cat-themed weather awareness and disaster preparedness quiz for the
 29 cities and municipalities of Cagayan, Philippines. Solo rounds use weather
-records already stored in SQLite and a snapshot of ten questions per game.
+records already stored in SQLite plus a fresh current-weather request when each game starts. Ten question snapshots preserve that round’s data, choices, and point values.
 
 ## Requirements
 
@@ -24,7 +24,7 @@ composer dev
 
 `composer setup` installs locked PHP and JavaScript dependencies, copies
 `.env.example` if `.env` is missing, generates a missing app key, creates a missing
-SQLite database, runs migrations, seeds the 29 bundled Cagayan locations, and
+SQLite database, runs migrations, seeds the 29 bundled Cagayan locations and 16 historical question templates, and
 builds frontend assets. Repeating it preserves the existing app key and database;
 location seed records are updated by PSGC code without creating duplicates.
 Seeding uses the bundled JSON file and does not call external APIs.
@@ -39,35 +39,41 @@ To serve already-built assets without the Vite watcher:
 php artisan serve
 ```
 
-## Play the local prototype
+## Load historical weather and play
 
-In the existing `.env`, set `APP_ENV=local` and
-`POFFY_ALLOW_DRAFT_QUESTIONS=true`. Then run these commands from the
-application folder:
+After first-time setup, download the 2021–2025 daily archive:
 
 ```sh
-php artisan config:clear
-npm run build
-php artisan serve --host=127.0.0.1 --port=8001
+php artisan weather:sync --start=2021-01-01 --end=2025-12-31
+composer dev
 ```
 
-Open <http://127.0.0.1:8001>, choose a locality, and select **Start Quiz**.
-Use `composer dev` for live reloading. If an interrupted Vite watcher left a
-`public/hot` marker, restart the watcher with `composer dev`, or remove the
-generated marker after confirming that Vite is stopped to serve the compiled
-assets.
+The synchronization command fetches Open-Meteo historical weather for all 29
+localities, validates complete daily date sequences, and stores the records in
+your local SQLite database. Re-running skips complete localities. Use
+`--location=0201504000` to load one PSGC locality or `--force` to refresh it.
+The database is ignored by Git; each collaborator runs the import locally.
 
-The existing prototype database already contains the question bank. If starting
-with a newly created database, run `php artisan db:seed --class=QuestionSeeder`
-once to import the bundled questions. For a new checkout, complete the
-first-time setup above to install dependencies and load locality records.
+Open the configured `APP_URL`, choose a locality, and start a new quiz. This
+fresh clone uses http://127.0.0.1:8002 with Vite on port 5174 in its local `.env`.
+Each round has seven historical questions followed by three latest-weather questions. Only localities with archived records are listed. A locality must have enough
+usable records to render ten different templates. Missing historical data
+produces an availability message; static practice questions are never substituted.
 
-The draft setting defaults to false and takes effect only in Laravel’s
-`local` environment. The current bank has 20 static drafts and 3 historical
-templates. Localities without eligible historical records can use static
-questions when at least ten are available. A replay uses unseen eligible
-questions first and fills remaining slots from earlier rounds. Guest progress
-is available while the same browser session is retained.
+Seven questions are selected from 16 active historical templates covering temperature, rainfall,
+wind, and interpretation of historical evidence. Questions include actual dates
+and model-estimated values. Numeric choices are calculated from the same record
+as the question. Results link to the data source. These estimates are not
+confirmed disaster reports or current forecasts.
+
+Source and variable definitions:
+[Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api).
+The request uses Celsius, millimeters, km/h, and local days in Asia/Manila.
+
+Replay prioritizes unseen templates before reusing older ones. Old static question
+rows are retired, preserving references in saved rounds; start a new round to
+use the historical and latest-weather sections. Optional local draft access applies to historical
+templates too and never enables a static fallback.
 
 ## Environment variables
 
@@ -88,6 +94,7 @@ defaults without credentials. Keep `APP_KEY` unchanged once generated.
 | `PSGC_BASE_URL`, `PSGC_PROVINCE_CODE` | PSGC endpoint and Cagayan province code |
 | `PSGC_TIMEOUT` | Location request timeout in seconds: `15` |
 | `OPEN_METEO_GEOCODING_URL`, `OPEN_METEO_HISTORICAL_URL` | Geocoding and historical weather endpoints |
+| `OPEN_METEO_CURRENT_URL` | Current-weather endpoint; defaults to `https://api.open-meteo.com/v1/forecast` |
 | `OPEN_METEO_TIMEOUT` | Open-Meteo request timeout in seconds: `15` |
 
 If port 8001 is busy, change both `SERVER_PORT` and the port in `APP_URL`. Vite
@@ -106,7 +113,7 @@ app/
 bootstrap/app.php        Web/API route and middleware registration
 config/                  Laravel settings; API environment mappings in services.php
 database/
-  data/                  Bundled Cagayan locations and draft question bank
+  data/                  Bundled Cagayan locations and historical question templates
   migrations/            Database schema changes
   seeders/               DatabaseSeeder delegates to LocationSeeder
 resources/
@@ -133,18 +140,18 @@ requests use the same Laravel app; no separate frontend server project is needed
 | Command | Action |
 | --- | --- |
 | `composer setup` | Install and prepare the local application |
-| `php artisan app:setup` | Prepare the app key, database, and location seed data only |
+| `php artisan app:setup` | Prepare the app key, database, locality and question seed data |
 | `composer dev` | Run the development processes |
 | `composer test` | Run tests using the isolated in-memory SQLite test database |
 | `npm run build` | Build frontend assets |
 | `composer check` | Run tests and build frontend assets |
 | `php artisan migrate` | Apply new migrations to the local database |
 | `php artisan route:list` | List implemented routes |
+| `php artisan weather:sync` | Load the 2021–2025 historical archive |
 | `php artisan locations:map` | Interactively review coordinates for locations missing them |
 
 Coordinate mapping calls the configured geocoding service and asks before saving
-a candidate. Weather services/controllers that are still empty are scaffolding,
-not working weather endpoints.
+a candidate. Historical synchronization uses the configured Open-Meteo archive endpoint.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for working together through GitHub branches
 and pull requests.
@@ -157,5 +164,62 @@ and pull requests.
 - [x] Preserve completed attempts and prioritize unseen questions on replay.
 - [x] Cover gameplay, ownership, validation, scoring, and draft access in feature tests.
 - [ ] Review and approve the question bank before public play.
-- [ ] Complete the historical dataset for the 2021–2025 window.
+- [x] Import the 2021–2025 archive locally: 52,954 daily records across 29 localities.
 - [ ] Implement Party Mode in a future iteration.
+
+
+## Latest-weather section and points
+
+Starting or replaying a round requests the latest modeled weather for the selected
+locality from [Open-Meteo](https://open-meteo.com/en/docs). Questions 8–10 use
+that timestamped update: apparent minus air temperature, humidity percentage-point
+difference, and wind-speed unit conversion. The supplied values and conversion
+factor are shown in the question. The API may return the same update during its
+refresh interval; a new play always makes a new request.
+
+Current data must have the expected units and a recent Asia/Manila timestamp.
+An unavailable, incomplete, or stale response gives a retry message and preserves
+the unfinished round. Refreshing or resuming a saved round does not fetch new data
+or reroll its points. Older saved rounds keep their original scoring.
+
+New answer choices receive distinct saved point values from these bands:
+
+| Answer closeness | Random point range |
+| --- | --- |
+| Exact | 85–99 |
+| Close (rating 60–99) | 60–79 |
+| Partial (rating 30–59) | 35–54 |
+| Farther away (rating 0–29) | 11–29 |
+
+Numerical closeness uses absolute distance from the correct rounded value relative
+to the most distant offered answer. Conceptual historical questions have authored
+partial-credit ratings in the bank. Randomization preserves their ordering: a
+closer answer always earns more than a farther answer within the same question.
+Equally close alternatives can earn different values within their shared band.
+None of the new answered-choice awards are 0 or 10.
+
+Results distinguish exact-answer accuracy from raw earned points and a normalized
+closeness score. The normalized score is the earned total divided by that round’s
+possible total, rounded down to a percentage. Aaron Clerf requires 100, which
+requires every answer to be exact. The server saves points before answers are
+submitted and does not accept point values supplied by the browser.
+
+## Development checklist and review materials
+
+The [86-item development audit](docs/CHECKLIST.md) replaces the old 15/86 count.
+See [architecture and database](docs/ARCHITECTURE.md),
+[API and official-guidance review](docs/API-AND-GUIDANCE.md),
+[wireframes](docs/wireframes.svg), [demo and UAT plan](docs/DEMO-AND-UAT.md),
+[presentation PDF](output/pdf/poffy-presentation.pdf) and [speaker notes](docs/PRESENTATION.md), and [local verification](docs/verification.json).
+
+The five rank portraits are the user's supplied photos, copied unchanged and
+framed in CSS; Curious Kitten is displayed upright with CSS rotation. Aaron Clerf
+uses the intense-looking tabby screenshot. All exact answers are required for it.
+Historical fun facts show the earliest date when multiple archive days tie.
+
+Unfinished rounds expire at midnight in Asia/Manila. The scheduled cleanup command
+is `php artisan quiz:expire`; request-time checks also enforce expiry. Completed
+results remain available. No hosting/deployment has been performed, as requested.
+
+Browser/real-device visual review and participant UAT remain pending. The eight-page presentation PDF has been rendered and inspected. The GitHub workflow runs tests and a frontend build on pushes and
+pull requests; its result should be checked independently of local verification.

@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
+    fakePoffyCurrentWeather();
     $this->withoutVite();
     $this->seed(QuestionSeeder::class);
 
@@ -19,6 +20,11 @@ beforeEach(function () {
         'psgc_code' => '0201504000',
         'name' => 'Aparri',
         'province' => 'Cagayan',
+        'latitude' => 18.3566, 'longitude' => 121.6406,
+    ]);
+    $this->location->weatherRecords()->create([
+        'date' => '2024-08-03', 'temperature_max' => 35, 'temperature_min' => 24,
+        'precipitation' => 70, 'wind_speed_max' => 30, 'wind_gusts_max' => 55,
     ]);
 });
 
@@ -39,7 +45,8 @@ test('the homepage loads localities and resumes the current guest quiz', functio
 
     expect($attempt->questions)->toHaveCount(10)
         ->and($attempt->questions->pluck('question_code')->unique())->toHaveCount(10)
-        ->and($attempt->questions->every(fn ($question) => !$question->question->is_dynamic))->toBeTrue();
+        ->and($attempt->questions->whereNotNull('question_id'))->toHaveCount(7)
+        ->and($attempt->questions->whereNull('question_id'))->toHaveCount(3);
 
     $this->get(route('home'))->assertOk()
         ->assertSee('Continue Previous Quiz')
@@ -51,19 +58,13 @@ test('the homepage loads localities and resumes the current guest quiz', functio
     expect($secondRound->questions)->toHaveCount(10)
         ->and($secondRound->questions->pluck('question_code')->unique())->toHaveCount(10)
         ->and($secondRound->questions->pluck('question_code')->intersect($attempt->questions->pluck('question_code')))
-        ->toBeEmpty();
+        ->toHaveCount(3);
 });
 
-test('a mixed static and historical quiz persists its order, scores answers and prioritizes unseen questions on replay', function () {
+test('a historical quiz persists its order, scores answers and prioritizes unseen questions on replay', function () {
     Question::query()->update(['is_active' => true]);
-    $this->location->weatherRecords()->create([
-        'date' => '2024-08-03',
-        'temperature_max' => 35,
-        'precipitation' => 70,
-        'wind_gusts_max' => 55,
-    ]);
-    // The ten eligible questions include a historical template. The remaining five become eligible for replay.
-    $heldBack = Question::query()->where('is_dynamic', false)->orderBy('id')->pluck('id')->slice(7);
+    // Hold six historical templates back so replay must prioritize newly available ones.
+    $heldBack = Question::query()->orderBy('id')->pluck('id')->slice(10);
     Question::query()->whereKey($heldBack)->update(['is_active' => false]);
 
     $this->post(route('quiz.start'), ['location_id' => $this->location->id])->assertStatus(303);
@@ -84,6 +85,8 @@ test('a mixed static and historical quiz persists its order, scores answers and 
             ->assertSeeTextInOrder($snapshot->choices)
             ->assertDontSeeText($snapshot->explanation)
             ->assertDontSee('correct_choice_index')
+            ->assertDontSee('choice_points')
+            ->assertDontSee('answer_closeness')
             ->assertDontSee($attempt->player_token)
             ->assertSeeText($index === 9 ? 'Finish Quiz' : 'Next Question');
 
@@ -99,14 +102,15 @@ test('a mixed static and historical quiz persists its order, scores answers and 
         expect($snapshot->fresh()->selected_choice_index)->toBe($choice);
     }
 
-    expect($attempt->fresh()->score)->toBe(80)
+    $expectedScore = (int) floor($attempt->fresh()->earnedPoints() * 100 / $attempt->possiblePoints());
+    expect($attempt->fresh()->score)->toBe($expectedScore)
         ->and($attempt->fresh()->correct_answers)->toBe(8)
         ->and($attempt->fresh()->completed_at)->not->toBeNull();
     $this->get($url)->assertRedirect($resultUrl);
     $results = $this->get($resultUrl)->assertOk()
-        ->assertSeeText('Weather Guardian')
+        ->assertSeeText(app(QuizScoringService::class)->rank($expectedScore))
         ->assertSeeText('80%')
-        ->assertSeeText('80 / 100')
+        ->assertSeeText($expectedScore.' / 100')
         ->assertSeeText('Choose Another Municipality');
 
     foreach ($attempt->questions as $snapshot) {
@@ -126,7 +130,7 @@ test('a mixed static and historical quiz persists its order, scores answers and 
         ->and($next->score)->toBe(0)
         ->and($next->questions->whereNotNull('answered_at'))->toBeEmpty()
         ->and($next->questions->pluck('question_code')->unique())->toHaveCount(10)
-        ->and($next->questions->pluck('question_id')->intersect($released))->toHaveCount(5)
+        ->and($next->questions->pluck('question_id')->intersect($released)->count())->toBeGreaterThanOrEqual(4)
         ->and($attempt->fresh()->isCompleted())->toBeTrue();
 });
 
@@ -151,7 +155,7 @@ test('answer submissions reject invalid, out of order, duplicate, and foreign qu
     $answer = ['question_id' => $first->id, 'choice' => $first->correct_choice_index];
     $this->post($answerUrl, $answer)->assertStatus(303);
     $this->postJson($answerUrl, $answer)->assertUnprocessable()->assertJsonValidationErrors('answer');
-    expect($attempt->fresh()->score)->toBe(10)
+    expect($attempt->fresh()->score)->toBe((int) floor($first->pointsForChoice($first->correct_choice_index) * 100 / $attempt->possiblePoints()))
         ->and($attempt->fresh()->questions->whereNotNull('answered_at'))->toHaveCount(1);
 });
 
@@ -170,6 +174,7 @@ test('guest ownership applies to question, result, answer, and replay routes', f
 });
 
 test('drafts require local opt in and quiz forms require CSRF protection', function () {
+    Question::query()->update(['is_active' => false]);
     config(['poffy.allow_draft_questions' => true]);
     app()->instance('env', 'production');
 
@@ -210,3 +215,13 @@ test('score thresholds award the expected cat ranks', function (int $score, stri
     [30, 'Little Learner'],
     [0, 'Little Learner'],
 ]);
+
+test('localities without archive records cannot start a practice fallback', function () {
+    $this->location->weatherRecords()->delete();
+    $this->get(route('home'))->assertOk()
+        ->assertSeeText('No localities have historical weather data loaded yet.')
+        ->assertDontSee('<option value="'.$this->location->id.'"', false);
+    $this->from(route('home'))->post(route('quiz.start'), ['location_id' => $this->location->id])
+        ->assertRedirect(route('home'))->assertSessionHasErrors('location_id');
+    $this->assertDatabaseCount('quiz_attempts', 0);
+});

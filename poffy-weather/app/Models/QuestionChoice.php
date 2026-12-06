@@ -14,9 +14,11 @@ class QuestionChoice extends Model
         'question_id',
         'choice_text',
         'is_correct',
+        'closeness',
     ];
 
     protected $hidden = [
+        'closeness',
         'is_correct',
     ];
 
@@ -24,6 +26,7 @@ class QuestionChoice extends Model
     {
         return [
             'is_correct' => 'boolean',
+            'closeness' => 'integer',
         ];
     }
 

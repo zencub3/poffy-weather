@@ -18,6 +18,8 @@ class QuizAttemptQuestion extends Model
         'explanation',
         'source_url',
         'choices',
+        'choice_points',
+        'weather_context',
         'correct_choice_index',
         'selected_choice_index',
         'is_correct',
@@ -25,6 +27,8 @@ class QuizAttemptQuestion extends Model
     ];
 
     protected $hidden = [
+        'choice_points',
+        'weather_context',
         'correct_choice_index',
         'explanation',
         'is_correct',
@@ -34,12 +38,24 @@ class QuizAttemptQuestion extends Model
     {
         return [
             'choices' => 'array',
+            'choice_points' => 'array',
+            'weather_context' => 'array',
             'position' => 'integer',
             'correct_choice_index' => 'integer',
             'selected_choice_index' => 'integer',
             'is_correct' => 'boolean',
             'answered_at' => 'datetime',
         ];
+    }
+
+    public function pointsForChoice(int $choice): int
+    {
+        return $this->choice_points[$choice] ?? ($choice === $this->correct_choice_index ? 10 : 0);
+    }
+
+    public function maximumPoints(): int
+    {
+        return $this->choice_points ? max($this->choice_points) : 10;
     }
 
     public function attempt(): BelongsTo

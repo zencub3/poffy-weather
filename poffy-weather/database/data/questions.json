@@ -1,655 +1,561 @@
-
 [
     {
-        "code": "HEAT-001",
+        "code": "HIST-HEAT-001",
         "category": "heat",
         "difficulty": "easy",
-        "scenario": "During an outdoor school activity on a very hot afternoon, a student begins feeling dizzy. What should the group do first?",
-        "explanation": "The student should stop the activity, move to a cooler place, inform a responsible adult, and receive appropriate assistance.",
-        "source_url": null,
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Stop the activity and seek assistance in a cooler area.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Continue the activity after a short standing break.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Wait until the activity ends before reporting the symptoms.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Remain outdoors while monitoring the symptoms.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "HEAT-002",
-        "category": "heat",
-        "difficulty": "medium",
-        "scenario": "A community event is scheduled during a period of unusually high temperatures. Which preparation best reduces heat-related risks?",
-        "explanation": "Adjusting activity schedules, providing shade and drinking water, and allowing rest breaks reduce exposure to excessive heat.",
-        "source_url": null,
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Move activities to cooler hours and provide shaded rest areas and water.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Keep the schedule but shorten the opening ceremony.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Provide drinking water only after activities finish.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Reduce attendance without changing activity conditions.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "HEAT-003",
-        "category": "heat",
-        "difficulty": "hard",
-        "scenario": "Two outdoor events have similar air temperatures, but one location has much higher humidity. What should organizers consider?",
-        "explanation": "Higher humidity can reduce the effectiveness of evaporative cooling. Air temperature alone does not fully describe heat stress.",
-        "source_url": null,
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Consider humidity, heat index guidance, and local conditions when planning activities.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Treat both locations as having identical heat-related risks.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Use air temperature as the only basis for safety decisions.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Assess the risk using the previous day's temperature alone.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "RAIN-001",
-        "category": "rainfall",
-        "difficulty": "easy",
-        "scenario": "Continuous rainfall has caused water to accumulate across your usual route home. What is the safest decision?",
-        "explanation": "Avoid entering floodwater and seek an alternative safe route or assistance from responsible adults and local authorities.",
-        "source_url": null,
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Avoid the flooded route and seek a verified safe alternative.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Cross because the route is familiar.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Follow other pedestrians without checking conditions.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Assume the water is shallow because the road is usually flat.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "RAIN-002",
-        "category": "rainfall",
-        "difficulty": "medium",
-        "scenario": "A family receives an official evacuation instruction after several days of heavy rainfall. The rain has temporarily weakened. What should they do?",
-        "explanation": "A temporary reduction in rainfall does not necessarily remove existing flood hazards. Official evacuation instructions should still be followed.",
-        "source_url": null,
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Follow the evacuation instruction using the designated safe route.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Wait for rainfall to become heavy again.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Cancel evacuation because the rain has weakened.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Use the current rainfall alone to determine safety.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "RAIN-003",
-        "category": "rainfall",
-        "difficulty": "hard",
-        "scenario": "Historical data shows that your municipality experienced 100 mm of precipitation in one day. What can you reasonably conclude?",
-        "explanation": "Historical precipitation estimates describe rainfall amounts. Additional evidence is needed to confirm flooding or its impacts.",
-        "source_url": null,
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "The historical data indicates substantial precipitation, but flooding requires separate evidence.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Every barangay in the municipality experienced flooding.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "A super typhoon definitely occurred on that date.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "All households experienced the same rainfall and impacts.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "WIND-001",
-        "category": "strong_wind",
-        "difficulty": "easy",
-        "scenario": "Strong winds are developing while your family is at home. Which action is most appropriate?",
-        "explanation": "Follow official advisories and remain in an appropriate safe shelter away from windows and exposed areas.",
-        "source_url": null,
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Remain in an appropriate safe shelter and monitor official advisories.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Stay near windows to observe outdoor conditions.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Continue unnecessary outdoor activities.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Rely exclusively on neighborhood observations.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "WIND-002",
-        "category": "strong_wind",
-        "difficulty": "medium",
-        "scenario": "A school receives a severe weather advisory before an outdoor sports program. What is the most appropriate response?",
-        "explanation": "Organizers should reassess activities using official warnings and the school's emergency procedures.",
-        "source_url": null,
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Follow official advisories and adjust or postpone activities according to school safety procedures.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Proceed because participants have already arrived.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Use the planned schedule as the main basis for decisions.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Wait for visible damage before reconsidering the program.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "WIND-003",
-        "category": "strong_wind",
-        "difficulty": "hard",
-        "scenario": "A historical weather record shows unusually high wind gusts. A friend claims this proves a super typhoon made landfall in the municipality. Is this conclusion justified?",
-        "explanation": "Wind gust estimates alone cannot establish tropical cyclone classification or confirm landfall. Official cyclone records are necessary.",
-        "source_url": null,
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "No. Verify the event using official tropical cyclone records.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Yes. A high gust automatically confirms a super typhoon.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Yes. All strong wind events are tropical cyclone landfalls.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "The event can be classified using rainfall totals alone.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "GEN-001",
-        "category": "general",
-        "difficulty": "easy",
-        "scenario": "Several conflicting weather announcements are circulating online. Which information should guide your family's preparations?",
-        "explanation": "Official weather and local disaster management advisories provide more reliable guidance than unverified social media posts.",
-        "source_url": null,
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Current official weather and local disaster management advisories.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "The social media post with the most reactions.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "An old weather forecast shared by a friend.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "The most frequently repeated rumor.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "GEN-002",
-        "category": "general",
-        "difficulty": "medium",
-        "scenario": "Your family is preparing an emergency plan before the rainy season. Which plan is most useful?",
-        "explanation": "A coordinated emergency plan should include verified evacuation arrangements, communication methods, essential supplies, and the needs of family members.",
-        "source_url": null,
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Prepare supplies, communication arrangements, and verified evacuation plans together.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Prepare supplies without discussing evacuation arrangements.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Select a meeting place without checking its safety.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Leave all preparations until an emergency occurs.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "GEN-003",
-        "category": "general",
-        "difficulty": "hard",
-        "scenario": "An official evacuation instruction has been issued for a coastal community. Relatives offer accommodation elsewhere, but conditions along the travel route are uncertain. What should the family prioritize?",
-        "explanation": "The family should follow official evacuation instructions and use a verified safe shelter and route rather than make uncertain travel arrangements.",
-        "source_url": null,
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Follow official evacuation instructions and confirm safe shelter and travel arrangements.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Choose the most distant accommodation regardless of route conditions.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Base the decision only on the comfort of the destination.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Delay the decision until local conditions visibly worsen.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "DYN-HEAT-001",
-        "category": "heat",
-        "difficulty": "medium",
-        "scenario": "On {date}, {location} experienced an estimated maximum temperature of {temperature_max}°C. Suppose similar conditions are forecast during a school event. Which preparation best addresses heat-related risks?",
-        "explanation": "Rescheduling activities, providing shade and water, and allowing rest breaks reduce heat exposure. Current official heat advisories should also guide decisions.",
-        "source_url": null,
-        "is_active": false,
+        "scenario": "On {date}, the archive estimates a daily maximum air temperature of {temperature_max}°C for {location}. Which interpretation is supported?",
+        "explanation": "The field is daily maximum air temperature, rather than a daily mean, heat index, or a reading at a specified hour.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
         "is_dynamic": true,
         "weather_variable": "temperature_max",
-        "minimum_value": 32,
+        "minimum_value": null,
         "maximum_value": null,
         "choices": [
             {
-                "choice_text": "Adjust the schedule to cooler hours and provide shaded rest areas and water.",
-                "is_correct": true
+                "choice_text": "The value estimates the highest air temperature during that local day.",
+                "is_correct": true,
+                "closeness": 100
             },
             {
-                "choice_text": "Keep the schedule but reduce the number of participants.",
-                "is_correct": false
+                "choice_text": "The value estimates the air temperature averaged over that local day.",
+                "is_correct": false,
+                "closeness": 50
             },
             {
-                "choice_text": "Keep activities outdoors but provide additional seating.",
-                "is_correct": false
+                "choice_text": "The value estimates the highest apparent temperature during that local day.",
+                "is_correct": false,
+                "closeness": 25
             },
             {
-                "choice_text": "Shorten the opening program while retaining the original activity schedule.",
-                "is_correct": false
+                "choice_text": "The value estimates the air temperature at the end of that local day.",
+                "is_correct": false,
+                "closeness": 40
             }
         ]
     },
     {
-        "code": "DYN-RAIN-001",
+        "code": "HIST-HEAT-002",
+        "category": "heat",
+        "difficulty": "medium",
+        "scenario": "For {location} on {date}, estimated daily maximum air temperature was {temperature_max}°C. A classmate labels that number the heat index. What is the strongest objection?",
+        "explanation": "Air temperature and heat index are different measures. The recorded air temperature does not provide the humidity information needed for heat index.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
+        "is_dynamic": true,
+        "weather_variable": "temperature_max",
+        "minimum_value": null,
+        "maximum_value": null,
+        "choices": [
+            {
+                "choice_text": "Air temperature does not include the humidity needed to calculate heat index.",
+                "is_correct": true,
+                "closeness": 100
+            },
+            {
+                "choice_text": "Daily maximum temperature should be replaced by daily minimum temperature.",
+                "is_correct": false,
+                "closeness": 25
+            },
+            {
+                "choice_text": "The Celsius value should be converted to Fahrenheit to obtain heat index.",
+                "is_correct": false,
+                "closeness": 5
+            },
+            {
+                "choice_text": "The daily maximum should be averaged with the minimum to obtain heat index.",
+                "is_correct": false,
+                "closeness": 35
+            }
+        ]
+    },
+    {
+        "code": "HIST-HEAT-003",
+        "category": "heat",
+        "difficulty": "hard",
+        "scenario": "For {location} on {date}, estimated maximum and minimum air temperatures were {temperature_max}°C and {temperature_min}°C. What was the estimated daily temperature range?",
+        "explanation": "Subtracting the minimum ({temperature_min}°C) from the maximum ({temperature_max}°C) gives a range of {temperature_range}°C. The midpoint is not the range.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
+        "is_dynamic": true,
+        "weather_variable": "temperature_max",
+        "minimum_value": null,
+        "maximum_value": null,
+        "choices": [
+            {
+                "choice_text": "{temperature_range}°C",
+                "is_correct": true,
+                "closeness": 100
+            },
+            {
+                "choice_text": "{temperature_midpoint}°C",
+                "is_correct": false,
+                "closeness": 30
+            },
+            {
+                "choice_text": "{range_plus_two}°C",
+                "is_correct": false,
+                "closeness": 60
+            },
+            {
+                "choice_text": "{range_minus_two}°C",
+                "is_correct": false,
+                "closeness": 60
+            }
+        ]
+    },
+    {
+        "code": "HIST-HEAT-004",
+        "category": "heat",
+        "difficulty": "medium",
+        "scenario": "For {location} on {date}, the archive estimates a daily minimum of {temperature_min}°C. Which additional field would let you calculate the daily temperature range?",
+        "explanation": "Daily air-temperature range is the same-day maximum minus the same-day minimum. A mean, another date, or apparent temperature is a different measure.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
+        "is_dynamic": true,
+        "weather_variable": "temperature_min",
+        "minimum_value": null,
+        "maximum_value": null,
+        "choices": [
+            {
+                "choice_text": "The maximum air temperature for the same locality and local date.",
+                "is_correct": true,
+                "closeness": 100
+            },
+            {
+                "choice_text": "The mean air temperature for the same locality and local date.",
+                "is_correct": false,
+                "closeness": 60
+            },
+            {
+                "choice_text": "The minimum air temperature for the same locality on the following date.",
+                "is_correct": false,
+                "closeness": 25
+            },
+            {
+                "choice_text": "The maximum apparent temperature for the same locality and local date.",
+                "is_correct": false,
+                "closeness": 40
+            }
+        ]
+    },
+    {
+        "code": "HIST-RAIN-001",
         "category": "rainfall",
         "difficulty": "medium",
-        "scenario": "On {date}, {location} experienced an estimated {precipitation} mm of daily precipitation. Suppose similar rainfall is forecast tomorrow. Which information would best help your family assess potential flood risk?",
-        "explanation": "Historical rainfall provides useful context, but current official flood advisories and river conditions are necessary for assessing present hazards.",
-        "source_url": null,
-        "is_active": false,
+        "scenario": "The estimated daily precipitation total for {location} on {date} is {precipitation} mm. Which missing information is needed to determine how intense the rain was during its busiest hour?",
+        "explanation": "A daily accumulated total does not describe how that precipitation was distributed across hours.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
         "is_dynamic": true,
         "weather_variable": "precipitation",
-        "minimum_value": 50,
+        "minimum_value": null,
         "maximum_value": null,
         "choices": [
             {
-                "choice_text": "Official local flood advisories and expected river conditions.",
-                "is_correct": true
+                "choice_text": "Rainfall totals for individual hours within that local day.",
+                "is_correct": true,
+                "closeness": 100
             },
             {
-                "choice_text": "Historical rainfall totals from the same month.",
-                "is_correct": false
+                "choice_text": "The precipitation total for the local day immediately before it.",
+                "is_correct": false,
+                "closeness": 25
             },
             {
-                "choice_text": "Weather observations from a neighboring municipality.",
-                "is_correct": false
+                "choice_text": "The average daily precipitation for the surrounding month.",
+                "is_correct": false,
+                "closeness": 10
             },
             {
-                "choice_text": "The previous day's rainfall measurements.",
-                "is_correct": false
+                "choice_text": "The daily precipitation total for the nearest neighboring locality.",
+                "is_correct": false,
+                "closeness": 15
             }
         ]
     },
     {
-        "code": "DYN-WIND-001",
-        "category": "strong_wind",
+        "code": "HIST-RAIN-002",
+        "category": "rainfall",
         "difficulty": "medium",
-        "scenario": "Historical weather data for {location} on {date} indicates estimated maximum wind gusts of {wind_gusts_max} km/h. If similar conditions are forecast during a community event, what should organizers prioritize?",
-        "explanation": "Current official warnings, venue safety, and established emergency procedures should guide decisions. Historical wind gusts alone cannot determine current safety.",
-        "source_url": null,
-        "is_active": false,
+        "scenario": "The archive estimates {precipitation} mm of precipitation for {location} on {date}. A report calls this a confirmed flood date. Which evidence is missing?",
+        "explanation": "Precipitation estimates describe weather. Flood occurrence and impacts require separate local evidence; this archive alone does not confirm flooding.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
+        "is_dynamic": true,
+        "weather_variable": "precipitation",
+        "minimum_value": null,
+        "maximum_value": null,
+        "choices": [
+            {
+                "choice_text": "A local flood observation or documented flood-impact report for that date.",
+                "is_correct": true,
+                "closeness": 100
+            },
+            {
+                "choice_text": "A second copy of the same precipitation estimate from the archive.",
+                "is_correct": false,
+                "closeness": 30
+            },
+            {
+                "choice_text": "A daily precipitation estimate for the same date in the following year.",
+                "is_correct": false,
+                "closeness": 5
+            },
+            {
+                "choice_text": "A comparison between that total and the locality’s monthly rainfall mean.",
+                "is_correct": false,
+                "closeness": 50
+            }
+        ]
+    },
+    {
+        "code": "HIST-RAIN-003",
+        "category": "rainfall",
+        "difficulty": "hard",
+        "scenario": "For {location} on {date}, the estimated precipitation total is {precipitation} mm. You are checking a claim that one barangay received much more rain than another. What is the main limitation?",
+        "explanation": "A spatially modeled estimate for a locality is not a separate measurement for every barangay. Local differences need suitable spatial observations.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
+        "is_dynamic": true,
+        "weather_variable": "precipitation",
+        "minimum_value": null,
+        "maximum_value": null,
+        "choices": [
+            {
+                "choice_text": "A locality’s grid-based estimate does not establish rainfall differences between barangays.",
+                "is_correct": true,
+                "closeness": 100
+            },
+            {
+                "choice_text": "A daily estimate must first be multiplied by the number of barangays being compared.",
+                "is_correct": false,
+                "closeness": 5
+            },
+            {
+                "choice_text": "The same locality estimate can represent each barangay after dividing by its land area.",
+                "is_correct": false,
+                "closeness": 20
+            },
+            {
+                "choice_text": "The locality’s daily minimum temperature is needed before comparing the barangays.",
+                "is_correct": false,
+                "closeness": 0
+            }
+        ]
+    },
+    {
+        "code": "HIST-RAIN-004",
+        "category": "rainfall",
+        "difficulty": "easy",
+        "scenario": "The daily archive lists {precipitation} mm for {location} on {date}. Which description keeps the meaning and units of that field?",
+        "explanation": "Millimeters here describe accumulated precipitation depth for the local day. They are not a floodwater depth, an hourly rate, or a monthly average.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
+        "is_dynamic": true,
+        "weather_variable": "precipitation",
+        "minimum_value": null,
+        "maximum_value": null,
+        "choices": [
+            {
+                "choice_text": "Estimated precipitation accumulated over the local day, expressed as a water depth.",
+                "is_correct": true,
+                "closeness": 100
+            },
+            {
+                "choice_text": "Estimated peak precipitation rate during the local day, expressed as depth per hour.",
+                "is_correct": false,
+                "closeness": 55
+            },
+            {
+                "choice_text": "Estimated floodwater depth across the locality at the end of the local day.",
+                "is_correct": false,
+                "closeness": 15
+            },
+            {
+                "choice_text": "Estimated precipitation averaged over the surrounding month, expressed per day.",
+                "is_correct": false,
+                "closeness": 35
+            }
+        ]
+    },
+    {
+        "code": "HIST-WIND-001",
+        "category": "strong_wind",
+        "difficulty": "easy",
+        "scenario": "The estimated maximum wind gust for {location} on {date} is {wind_gusts_max} km/h. Which interpretation best matches this field?",
+        "explanation": "The field records the daily maximum gust. A gust maximum is distinct from a daily mean or a sustained-wind measurement.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
         "is_dynamic": true,
         "weather_variable": "wind_gusts_max",
-        "minimum_value": 40,
+        "minimum_value": null,
         "maximum_value": null,
         "choices": [
             {
-                "choice_text": "Review current warnings and assess whether the venue and planned activities remain appropriate.",
-                "is_correct": true
+                "choice_text": "The highest modeled gust during the local day, rather than the day’s mean wind.",
+                "is_correct": true,
+                "closeness": 100
             },
             {
-                "choice_text": "Base the decision primarily on attendance numbers.",
-                "is_correct": false
+                "choice_text": "The modeled mean wind over the local day, rather than the highest short gust.",
+                "is_correct": false,
+                "closeness": 55
             },
             {
-                "choice_text": "Use historical wind conditions as the only basis for proceeding.",
-                "is_correct": false
+                "choice_text": "The modeled wind speed maintained throughout the strongest full hour of the day.",
+                "is_correct": false,
+                "closeness": 40
             },
             {
-                "choice_text": "Adjust the event duration without reassessing the venue.",
-                "is_correct": false
+                "choice_text": "The modeled wind speed at the end of the local day, after averaging nearby sites.",
+                "is_correct": false,
+                "closeness": 25
             }
         ]
     },
     {
-        "code": "HEAT-004",
-        "category": "heat",
-        "difficulty": "easy",
-        "scenario": "On a hot afternoon, a younger sibling falls asleep in the car just as your family reaches the market. What should the adults do?",
-        "explanation": "The inside of a parked car can get dangerously hot quickly, even when a window is partly open. Take the child with you when leaving the vehicle.",
-        "source_url": "https://www.cdc.gov/heat-health/risk-factors/infants-and-children.html",
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Leave the child in a shaded parking space while someone shops.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Take the child out of the car and bring them along.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Open the windows a little and check back after shopping.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Leave the child with a bottle of water and a battery-powered fan.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "HEAT-005",
-        "category": "heat",
-        "difficulty": "medium",
-        "scenario": "Your school is checking tomorrow’s conditions before an outdoor activity. Which source gives the most relevant local heat index information?",
-        "explanation": "PAGASA publishes current heat index observations and forecasts. Use the latest information for your area when planning outdoor activities.",
-        "source_url": "https://pagasa.dost.gov.ph/weather/heat-index",
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "A screenshot of yesterday’s heat index for another province.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "A nationwide average temperature posted last month.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "The latest PAGASA heat index information for your area.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "The temperature shown on a thermometer inside the classroom.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "RAIN-004",
-        "category": "rainfall",
-        "difficulty": "easy",
-        "scenario": "You hear thunder while waiting for a ride beside an open-sided waiting shed. An enclosed school building nearby is open and safely reachable. Where should you go?",
-        "explanation": "Go inside the enclosed building as soon as you hear thunder. Open-sided sheds can keep rain off you, but they do not provide safe shelter from lightning.",
-        "source_url": "https://www.weather.gov/safety/lightning-safety-overview",
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Stay under the waiting shed until the rain starts.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Move under the nearest tall tree.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Wait under the open gate where your ride can see you.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Go inside the enclosed school building.",
-                "is_correct": true
-            }
-        ]
-    },
-    {
-        "code": "RAIN-005",
-        "category": "rainfall",
-        "difficulty": "medium",
-        "scenario": "Floodwater covered your household’s drinking-water well. The water now looks clear. What is the safest plan for drinking water?",
-        "explanation": "Floodwater can contaminate a well even when the water looks clear. Use a confirmed safe supply and follow local health guidance on testing the well before drinking from it again.",
-        "source_url": "https://www.cdc.gov/water-emergency/about/how-to-disinfect-wells-after-an-emergency.html",
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Use a confirmed safe water supply until local health guidance and testing confirm the well is safe.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Use the well water once it looks clear after pumping.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Use the well water whenever it no longer smells unusual.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Use the well water after pouring it through a clean cloth.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "WIND-004",
-        "category": "strong_wind",
-        "difficulty": "easy",
-        "scenario": "Strong winds are forecast later today. It is still safe to be outside and there are empty bins and lightweight chairs in your yard. How should your family prepare?",
-        "explanation": "Bring loose objects inside or secure them before winds increase. Gusts can turn ordinary outdoor items into flying debris.",
-        "source_url": "https://www.weather.gov/safety/wind-before",
-        "is_active": false,
-        "is_dynamic": false,
-        "choices": [
-            {
-                "choice_text": "Place the chairs close to a window so they are easy to watch.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Put everything in a pile outdoors and leave it unsecured.",
-                "is_correct": false
-            },
-            {
-                "choice_text": "Bring the loose items inside or secure them before the wind picks up.",
-                "is_correct": true
-            },
-            {
-                "choice_text": "Wait until the gusts are strong to see which items move.",
-                "is_correct": false
-            }
-        ]
-    },
-    {
-        "code": "WIND-005",
+        "code": "HIST-WIND-002",
         "category": "strong_wind",
         "difficulty": "medium",
-        "scenario": "After a windy storm, you see a fallen power line near the barangay road. What should you do?",
-        "explanation": "A fallen power line may still be energized, even without visible sparks. Stay well clear and report it to the electric utility or local authorities.",
-        "source_url": "https://www.weather.gov/safety/wind-during",
-        "is_active": false,
-        "is_dynamic": false,
+        "scenario": "For {location} on {date}, estimated maximum gusts reached {wind_gusts_max} km/h. A classmate uses that value to assign a tropical cyclone category. What is the key problem?",
+        "explanation": "A local daily gust estimate alone cannot establish cyclone classification or landfall. Verify any event attribution against official cyclone records.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
+        "is_dynamic": true,
+        "weather_variable": "wind_gusts_max",
+        "minimum_value": null,
+        "maximum_value": null,
         "choices": [
             {
-                "choice_text": "Go close enough to see whether the line is sparking.",
-                "is_correct": false
+                "choice_text": "A local maximum gust is not the cyclone sustained-wind measure used for classification.",
+                "is_correct": true,
+                "closeness": 100
             },
             {
-                "choice_text": "Stay well away and report it from a safe location.",
-                "is_correct": true
+                "choice_text": "The local gust must be averaged with the previous day’s gust before classification.",
+                "is_correct": false,
+                "closeness": 10
             },
             {
-                "choice_text": "Try to move the line off the road with a wooden tool.",
-                "is_correct": false
+                "choice_text": "The local gust must be converted from km/h to meters per second before classification.",
+                "is_correct": false,
+                "closeness": 40
             },
             {
-                "choice_text": "Walk past it once the wind dies down.",
-                "is_correct": false
+                "choice_text": "The local gust must be compared with the same month last year before classification.",
+                "is_correct": false,
+                "closeness": 20
             }
         ]
     },
     {
-        "code": "GEN-004",
-        "category": "general",
-        "difficulty": "easy",
-        "scenario": "A storm knocks out the power at home. What helps food in the refrigerator stay cold while you wait for electricity to return?",
-        "explanation": "Keep the refrigerator and freezer doors closed as much as possible. Opening them lets cold air escape and makes the food warm faster.",
-        "source_url": "https://www.ready.gov/sites/default/files/2024-03/ready.gov_power-outage_hazard-info-sheet.pdf",
-        "is_active": false,
-        "is_dynamic": false,
+        "code": "HIST-WIND-003",
+        "category": "strong_wind",
+        "difficulty": "hard",
+        "scenario": "For {location} on {date}, estimated maximum wind speed was {wind_speed_max} km/h and maximum gust was {wind_gusts_max} km/h. Can you conclude that these two maxima occurred at the same moment?",
+        "explanation": "Two maxima sharing a date need not share a timestamp. Hourly or finer records would be needed to investigate their timing.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
+        "is_dynamic": true,
+        "weather_variable": "wind_speed_max",
+        "minimum_value": null,
+        "maximum_value": null,
         "choices": [
             {
-                "choice_text": "Open the refrigerator every few minutes to check whether it still feels cold.",
-                "is_correct": false
+                "choice_text": "No; daily maxima do not include the timestamps needed to establish coincidence.",
+                "is_correct": true,
+                "closeness": 100
             },
             {
-                "choice_text": "Leave the refrigerator door partly open so you can tell when the light comes back.",
-                "is_correct": false
+                "choice_text": "Yes; both maxima belong to the same locality and the same local calendar date.",
+                "is_correct": false,
+                "closeness": 50
             },
             {
-                "choice_text": "Move the chilled food onto the kitchen counter.",
-                "is_correct": false
+                "choice_text": "Yes; maximum gust and maximum wind speed are two names for one timestamped value.",
+                "is_correct": false,
+                "closeness": 20
             },
             {
-                "choice_text": "Keep the refrigerator and freezer doors closed as much as possible.",
-                "is_correct": true
+                "choice_text": "No; a daily maximum wind speed is recorded on the day after its maximum gust.",
+                "is_correct": false,
+                "closeness": 0
             }
         ]
     },
     {
-        "code": "GEN-005",
-        "category": "general",
-        "difficulty": "easy",
-        "scenario": "Your household is packing a small bag for a possible weather emergency. Which set of supplies is the most useful starting point?",
-        "explanation": "Drinking water, a flashlight with spare batteries, and needed medicines cover essentials if you have to leave quickly or lose power.",
-        "source_url": "https://www.ready.gov/sites/default/files/2024-05/ready_supply-kit-checklist.pdf",
-        "is_active": false,
-        "is_dynamic": false,
+        "code": "HIST-WIND-004",
+        "category": "strong_wind",
+        "difficulty": "medium",
+        "scenario": "The archive estimates a maximum gust of {wind_gusts_max} km/h for {location} on {date}. Which conclusion about building damage is justified by that value alone?",
+        "explanation": "An estimated weather variable does not document building damage. Structural conditions, exposure, and local reports are separate evidence.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
+        "is_dynamic": true,
+        "weather_variable": "wind_gusts_max",
+        "minimum_value": null,
+        "maximum_value": null,
         "choices": [
             {
-                "choice_text": "Drinking water, a flashlight with spare batteries, and needed medicines.",
-                "is_correct": true
+                "choice_text": "Damage is not established; exposure, structures, and local impact reports are still needed.",
+                "is_correct": true,
+                "closeness": 100
             },
             {
-                "choice_text": "A large speaker, glass drinking cups, and a spare blanket.",
-                "is_correct": false
+                "choice_text": "The most exposed buildings can be counted by comparing the gust with last year’s value.",
+                "is_correct": false,
+                "closeness": 10
             },
             {
-                "choice_text": "A mains-powered lamp, an extension cord, and an electric kettle.",
-                "is_correct": false
+                "choice_text": "The number of damaged buildings can be estimated directly from the daily gust field.",
+                "is_correct": false,
+                "closeness": 5
             },
             {
-                "choice_text": "A camera, a tripod, and extra memory cards.",
-                "is_correct": false
+                "choice_text": "The gust establishes equal damage risk for every building within the locality boundary.",
+                "is_correct": false,
+                "closeness": 30
+            }
+        ]
+    },
+    {
+        "code": "HIST-GEN-001",
+        "category": "general",
+        "difficulty": "easy",
+        "scenario": "For {location} on {date}, the daily maximum temperature estimate is {temperature_max}°C. The source is Open-Meteo’s historical reanalysis archive. How should the value be described?",
+        "explanation": "Open-Meteo’s historical archive uses reanalysis: observations and models are combined to estimate past conditions. It does not guarantee a station at the requested coordinates.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
+        "is_dynamic": true,
+        "weather_variable": "temperature_max",
+        "minimum_value": null,
+        "maximum_value": null,
+        "choices": [
+            {
+                "choice_text": "A modeled historical estimate informed by observations, rather than a guaranteed on-site reading.",
+                "is_correct": true,
+                "closeness": 100
+            },
+            {
+                "choice_text": "A direct reading from a weather station located at the exact center of the municipality.",
+                "is_correct": false,
+                "closeness": 50
+            },
+            {
+                "choice_text": "A weather forecast issued on that date, retained unchanged as the historical observation.",
+                "is_correct": false,
+                "closeness": 40
+            },
+            {
+                "choice_text": "A municipal average calculated from thermometer readings collected at every household.",
+                "is_correct": false,
+                "closeness": 15
+            }
+        ]
+    },
+    {
+        "code": "HIST-GEN-002",
+        "category": "general",
+        "difficulty": "medium",
+        "scenario": "You compare {location}’s estimated {precipitation} mm of precipitation on {date} with a second data source. Which setup makes the comparison most meaningful?",
+        "explanation": "Comparable totals need consistent location, time interval, units, and variable meaning. A matching display label alone does not ensure those conditions.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
+        "is_dynamic": true,
+        "weather_variable": "precipitation",
+        "minimum_value": null,
+        "maximum_value": null,
+        "choices": [
+            {
+                "choice_text": "Match the local-day boundaries, coordinates, variable definition, and precipitation units.",
+                "is_correct": true,
+                "closeness": 100
+            },
+            {
+                "choice_text": "Match the displayed date and units while leaving each source’s day boundary unchanged.",
+                "is_correct": false,
+                "closeness": 65
+            },
+            {
+                "choice_text": "Match the locality’s name and date while comparing a daily total with an hourly rate.",
+                "is_correct": false,
+                "closeness": 35
+            },
+            {
+                "choice_text": "Match the source’s chart scale and colors while using the nearest available city.",
+                "is_correct": false,
+                "closeness": 5
+            }
+        ]
+    },
+    {
+        "code": "HIST-GEN-003",
+        "category": "general",
+        "difficulty": "medium",
+        "scenario": "The archive estimates {temperature_max}°C as the daily maximum for {location} on {date}. Which statement about tomorrow follows from this historical record?",
+        "explanation": "An individual historical record is not a current forecast or a bound on future weather. Use current forecasts for upcoming conditions.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
+        "is_dynamic": true,
+        "weather_variable": "temperature_max",
+        "minimum_value": null,
+        "maximum_value": null,
+        "choices": [
+            {
+                "choice_text": "It gives past context, but tomorrow’s conditions require a current forecast.",
+                "is_correct": true,
+                "closeness": 100
+            },
+            {
+                "choice_text": "It supplies tomorrow’s most likely maximum when the calendar month is the same.",
+                "is_correct": false,
+                "closeness": 40
+            },
+            {
+                "choice_text": "It serves as tomorrow’s forecast after adjustment for the locality’s elevation.",
+                "is_correct": false,
+                "closeness": 15
+            },
+            {
+                "choice_text": "It establishes the maximum tomorrow can reach when no new warning has been issued.",
+                "is_correct": false,
+                "closeness": 5
+            }
+        ]
+    },
+    {
+        "code": "HIST-GEN-004",
+        "category": "general",
+        "difficulty": "hard",
+        "scenario": "The archive estimates a daily minimum of {temperature_min}°C for {location} on {date}. A classmate uses this single day to claim the locality’s climate has cooled. What analysis is needed?",
+        "explanation": "One selected daily value cannot establish a climate trend. Longer comparable series and suitable analysis are needed to evaluate change.",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "is_active": true,
+        "is_dynamic": true,
+        "weather_variable": "temperature_min",
+        "minimum_value": null,
+        "maximum_value": null,
+        "choices": [
+            {
+                "choice_text": "A consistent multi-year series and an appropriate trend analysis, beyond one selected day.",
+                "is_correct": true,
+                "closeness": 100
+            },
+            {
+                "choice_text": "The previous day’s minimum and a comparison of which of the two dates was cooler.",
+                "is_correct": false,
+                "closeness": 45
+            },
+            {
+                "choice_text": "The highest temperature in the same month and a comparison with this daily minimum.",
+                "is_correct": false,
+                "closeness": 25
+            },
+            {
+                "choice_text": "A second locality’s minimum on this date and a comparison of the two selected places.",
+                "is_correct": false,
+                "closeness": 15
             }
         ]
     }

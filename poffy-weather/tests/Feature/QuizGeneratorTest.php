@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\InsufficientQuizQuestions;
 use App\Models\Location;
 use App\Models\Question;
 use App\Services\QuizGeneratorService;
@@ -50,13 +51,15 @@ beforeEach(function () {
     foreach ($categories as $category) {
         for ($i = 1; $i <= 20; $i++) {
             $question = Question::create([
-                'code' => strtoupper($category) . '-' . $i,
+                'code' => strtoupper($category).'-'.$i,
                 'category' => $category,
                 'difficulty' => 'medium',
                 'scenario' => "Test scenario {$category} {$i}",
                 'explanation' => 'Test explanation.',
                 'source_url' => 'https://example.com',
                 'is_active' => true,
+                'is_dynamic' => true,
+                'weather_variable' => 'temperature_max',
             ]);
 
             $question->choices()->createMany([
@@ -208,4 +211,22 @@ test('quiz handles shortages in a weather category', function () {
 
     expect($quiz->pluck('id')->unique())
         ->toHaveCount(10);
+});
+
+test('static questions are excluded even when drafts are enabled', function () {
+    $static = Question::firstOrFail();
+    $static->update(['is_dynamic' => false]);
+
+    $quiz = $this->generator->generate($this->location, [], true);
+
+    expect($quiz)->toHaveCount(10)
+        ->and($quiz->pluck('id')->all())->not->toContain($static->id);
+});
+
+test('missing historical data never falls back to static practice', function () {
+    $this->location->weatherRecords()->delete();
+    Question::query()->update(['is_dynamic' => false]);
+
+    expect(fn () => $this->generator->generate($this->location, [], true))
+        ->toThrow(InsufficientQuizQuestions::class);
 });

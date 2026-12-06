@@ -43,14 +43,14 @@ class QuizGeneratorService
             ->allocate($location);
 
         $available = Question::query()
+            ->where('is_dynamic', true)
             ->when(
-                !$includeDrafts,
+                ! $includeDrafts,
                 fn ($query) => $query->active()
             )
             ->with('choices')
             ->get()
-            ->filter(fn ($question) =>
-                $question->choices->count() === 4 &&
+            ->filter(fn ($question) => $question->choices->count() === 4 &&
                 $question->choices
                     ->where('is_correct', true)
                     ->count() === 1
@@ -79,7 +79,7 @@ class QuizGeneratorService
                         ->values()
                         ->map(fn ($choice) => [
                             'id' => $choice->id,
-                            'text' => $choice->choice_text,
+                            'text' => $rendered['choices'][$choice->id],
                         ])
                         ->all(),
                 ]);
@@ -134,8 +134,7 @@ class QuizGeneratorService
         $seen = $eligible
             ->whereIn('id', $previousQuestionIds)
             ->shuffle()
-            ->sortByDesc(fn ($question) =>
-                $historyOrder[$question['id']] ?? -1
+            ->sortByDesc(fn ($question) => $historyOrder[$question['id']] ?? -1
             )
             ->values();
 

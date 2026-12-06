@@ -7,11 +7,24 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-test('the bundled question bank seeds 20 static drafts, 3 historical templates and 92 choices', function () {
+test('the bundled question bank seeds 16 historical templates and 64 choices without static practice questions', function () {
     $this->seed(QuestionSeeder::class);
 
-    expect(Question::where('is_dynamic', false)->count())->toBe(20)
-        ->and(Question::where('is_dynamic', true)->count())->toBe(3)
-        ->and(Question::active()->count())->toBe(0)
-        ->and(QuestionChoice::count())->toBe(92);
+    expect(Question::where('is_dynamic', false)->count())->toBe(0)
+        ->and(Question::where('is_dynamic', true)->count())->toBe(16)
+        ->and(Question::active()->count())->toBe(16)
+        ->and(QuestionChoice::count())->toBe(64);
+});
+
+test('reseeding retires removed practice questions while keeping saved references valid', function () {
+    $legacy = Question::create([
+        'code' => 'LEGACY-STATIC', 'category' => 'general', 'difficulty' => 'easy',
+        'scenario' => 'Old practice question.', 'explanation' => 'Old explanation.',
+        'is_active' => true, 'is_dynamic' => false,
+    ]);
+    $this->seed(QuestionSeeder::class);
+
+    expect($legacy->fresh()->is_active)->toBeFalse()
+        ->and(Question::active()->where('is_dynamic', false)->count())->toBe(0)
+        ->and(Question::active()->count())->toBe(16);
 });

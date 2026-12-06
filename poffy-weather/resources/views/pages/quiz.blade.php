@@ -17,6 +17,7 @@
                 @csrf
                 <input type="hidden" name="question_id" value="{{ $question['id'] }}">
                 <div class="tags">
+                    <span class="badge badge-neutral">{{ $section === 'current' ? 'Latest weather · Part 2' : 'Historical weather · Part 1' }}</span>
                     <span class="badge">{{ str($question['category'])->headline() }}</span>
                     <span class="badge badge-neutral">{{ ucfirst($question['difficulty']) }}</span>
                 </div>

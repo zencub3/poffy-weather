@@ -50,6 +50,21 @@ class QuizAttempt extends Model
             ->orderBy('position');
     }
 
+    public function earnedPoints(): int
+    {
+        return $this->questions->whereNotNull('answered_at')->sum(fn ($question) => $question->pointsForChoice($question->selected_choice_index));
+    }
+
+    public function possiblePoints(): int
+    {
+        return $this->questions->sum(fn ($question) => $question->maximumPoints());
+    }
+
+    public function isExpired(): bool
+    {
+        return $this->status === 'in_progress' && $this->started_at->timezone('Asia/Manila')->toDateString() !== now('Asia/Manila')->toDateString();
+    }
+
     public function isCompleted(): bool
     {
         return $this->status === 'completed';

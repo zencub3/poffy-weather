@@ -42,6 +42,7 @@ return [
     ],
 
     'open_meteo' => [
+        'current_url' => env('OPEN_METEO_CURRENT_URL', 'https://api.open-meteo.com/v1/forecast'),
         'geocoding_url' => env('OPEN_METEO_GEOCODING_URL', 'https://geocoding-api.open-meteo.com/v1/search'),
         'historical_url' => env('OPEN_METEO_HISTORICAL_URL', 'https://archive-api.open-meteo.com/v1/archive'),
         'timeout' => (int) env('OPEN_METEO_TIMEOUT', 15),

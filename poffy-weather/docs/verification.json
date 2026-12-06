@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-06",
+  "scope": "20 sequential localhost homepage requests; not a load or production certification",
+  "requests": 20,
+  "median_ms": 8.02,
+  "p95_ms": 10.23,
+  "max_ms": 42.61,
+  "archive_records": 52954,
+  "archive_localities": 29,
+  "period": [
+    "2021-01-01",
+    "2025-12-31"
+  ],
+  "incomplete_localities": [],
+  "browser_visual_review": "pending: browser access host unavailable",
+  "user_acceptance": "pending real participants"
+}

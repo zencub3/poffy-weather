@@ -3,6 +3,7 @@
 use App\Models\Location;
 use App\Models\Question;
 use App\Services\DynamicQuestionService;
+use Database\Seeders\QuestionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -112,4 +113,20 @@ test('unresolved placeholders are rejected', function () {
         $this->question,
         $this->location
     ))->toThrow(RuntimeException::class);
+});
+
+test('numerical historical choices are calculated from the same dated record', function () {
+    $this->seed(QuestionSeeder::class);
+    $this->location->weatherRecords()->create([
+        'date' => '2025-01-03', 'temperature_max' => 36, 'temperature_min' => 24,
+    ]);
+    $question = Question::where('code', 'HIST-HEAT-003')->firstOrFail();
+    $rendered = $this->service->render($question, $this->location);
+    $correct = $question->choices->firstWhere('is_correct', true);
+
+    expect($rendered['weather_date'])->toBe('2025-01-03')
+        ->and($rendered['scenario'])->toContain('36.0°C', '24.0°C', 'Aparri')
+        ->and($rendered['choices'][$correct->id])->toBe('12.0°C')
+        ->and(array_unique($rendered['choices']))->toHaveCount(4)
+        ->and(implode(' ', $rendered['choices']))->not->toContain('{');
 });

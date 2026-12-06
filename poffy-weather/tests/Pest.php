@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 /*
@@ -47,4 +48,25 @@ expect()->extend('toBeOne', function () {
 function something()
 {
     // ..
+}
+
+function poffyCurrentWeatherPayload(): array
+{
+    return [
+        'timezone' => 'Asia/Manila',
+        'current_units' => ['temperature_2m' => '°C', 'apparent_temperature' => '°C', 'relative_humidity_2m' => '%', 'wind_speed_10m' => 'km/h'],
+        'current' => [
+            'time' => now()->timezone('Asia/Manila')->floorMinutes(15)->format('Y-m-d\TH:i'),
+            'temperature_2m' => 30.0, 'apparent_temperature' => 34.5,
+            'relative_humidity_2m' => 80, 'wind_speed_10m' => 18.0,
+        ],
+    ];
+}
+
+function fakePoffyCurrentWeather(): void
+{
+    Http::preventStrayRequests();
+    Http::fake([
+        'https://api.open-meteo.com/v1/forecast*' => Http::response(poffyCurrentWeatherPayload()),
+    ]);
 }

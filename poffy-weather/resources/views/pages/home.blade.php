@@ -1,16 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
+    <div class="home-intro"><p class="eyebrow">A little curiosity. A wiser tomorrow.</p><p class="edition">CAGAYAN WEATHER CLUB / DAILY EDITION</p></div>
     <div class="hero">
         <section class="hero-copy" aria-labelledby="hero-title">
             <p class="eyebrow">Cagayan, Philippines</p>
             <h1 id="hero-title">Small paws. <span>Big weather wisdom.</span></h1>
-            <p>Join Poffy for a weather preparedness quiz. Practice what to do in extreme heat, heavy rain, and strong winds with scenarios inspired by your locality.</p>
+            <p>Explore your locality’s weather: seven historical questions followed by three using the latest local update, fetched when you start a round.</p>
+        <figure class="hero-portrait"><img src="{{ asset('images/ranks/weather-guardian.jpeg') }}" alt="Poffy’s black-and-white Weather Guardian cat wearing a green toy" width="1536" height="2048" fetchpriority="high"><figcaption>Stay curious. Stay weather-wise.</figcaption></figure>
         </section>
 
         <section class="card play-card" aria-labelledby="play-title">
             <div class="play-heading">
-                <span class="icon-tile" aria-hidden="true">🐱</span>
+                <span class="icon-tile" aria-hidden="true"><x-weather-icon name="paw" /></span>
                 <h2 id="play-title">Play solo</h2>
             </div>
 
@@ -33,9 +35,9 @@
                 </select>
                 <p class="hint" id="location-help">
                     @if ($locations->isEmpty())
-                        Localities are currently unavailable.
+                        No localities have historical weather data loaded yet.
                     @else
-                        Where historical data is unavailable, Poffy uses static practice questions.
+                        Only localities with historical weather records are listed. Static practice questions are no longer used.
                     @endif
                 </p>
                 @error('location_id')
@@ -58,11 +60,14 @@
     </div>
 
     <dl class="card facts" aria-label="Quiz at a glance">
+        <div><dt>Round sections</dt><dd>7 historical + 3 latest</dd></div>
         <div><dt>Cagayan localities</dt><dd>{{ $locations->count() }}</dd></div>
         <div><dt>Historical weather window</dt><dd>2021–2025</dd></div>
         <div><dt>Questions per game</dt><dd>10</dd></div>
     </dl>
+    <p class="coverage-note">Closer answers earn more partial credit. Randomized points are saved for the round; exact answers always earn the most. Latest weather values are model estimates with a timestamp.</p>
     <p class="coverage-note">
+        Data: <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener noreferrer">Open-Meteo historical reanalysis</a>. Values are modeled estimates, not confirmed local disaster reports.
         @if ($coverage->first_date)
             Loaded weather records span
             {{ Illuminate\Support\Carbon::parse($coverage->first_date)->format('M j, Y') }} to
@@ -73,12 +78,13 @@
     </p>
 
     <section class="topics" aria-labelledby="topics-title">
-        <h2 id="topics-title">What you’ll practice</h2>
+        <h2 id="topics-title">What you’ll investigate</h2>
         <div class="topic-grid">
-            <article class="card topic"><span class="icon-tile heat" aria-hidden="true">☀️</span><h3>Heat</h3><p>Recognize heat stress and prepare for hot, humid days.</p></article>
-            <article class="card topic"><span class="icon-tile rain" aria-hidden="true">🌧️</span><h3>Rainfall</h3><p>Assess heavy rain scenarios and make safer choices around floodwater.</p></article>
-            <article class="card topic"><span class="icon-tile wind" aria-hidden="true">💨</span><h3>Strong wind</h3><p>Find safer shelter and use official warnings to guide decisions.</p></article>
-            <article class="card topic"><span class="icon-tile" aria-hidden="true">🎒</span><h3>General preparedness</h3><p>Build a family emergency plan and find reliable advisories.</p></article>
+            <article class="card topic"><span class="icon-tile heat" aria-hidden="true"><x-weather-icon name="sun" /></span><h3>Temperature</h3><p>Interpret daily maxima, minima, and temperature ranges.</p></article>
+            <article class="card topic"><span class="icon-tile rain" aria-hidden="true"><x-weather-icon name="rain" /></span><h3>Rainfall</h3><p>Distinguish accumulated rainfall from hourly intensity and flood impacts.</p></article>
+            <article class="card topic"><span class="icon-tile wind" aria-hidden="true"><x-weather-icon name="wind" /></span><h3>Wind</h3><p>Compare daily wind and gust records and their limits.</p></article>
+            <article class="card topic"><span class="icon-tile" aria-hidden="true"><x-weather-icon name="paw" /></span><h3>Data interpretation</h3><p>Evaluate sources, comparisons, forecasts, and historical evidence.</p></article>
         </div>
     </section>
+<x-rank-gallery />
 @endsection

@@ -4,13 +4,14 @@ use App\Models\Location;
 use App\Models\Question;
 use App\Models\QuizAttempt;
 use App\Services\QuizAttemptService;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
+    fakePoffyCurrentWeather();
     $this->location = Location::create([
         'psgc_code' => '0201504000',
         'name' => 'Aparri',
@@ -35,13 +36,15 @@ beforeEach(function () {
     ] as $category) {
         for ($i = 1; $i <= 20; $i++) {
             $question = Question::create([
-                'code' => $category . '-' . $i,
+                'code' => $category.'-'.$i,
                 'category' => $category,
                 'difficulty' => 'medium',
                 'scenario' => "Test question {$category} {$i}",
                 'explanation' => 'Test explanation.',
                 'source_url' => 'https://example.com',
                 'is_active' => true,
+                'is_dynamic' => true,
+                'weather_variable' => 'temperature_max',
             ]);
 
             $question->choices()->createMany([
@@ -143,9 +146,9 @@ test('replay avoids previously assigned questions', function () {
     );
 
     expect(
-        $first->questions->pluck('question_code')
+        $first->questions->whereNotNull('question_id')->pluck('question_code')
             ->intersect(
-                $second->questions->pluck('question_code')
+                $second->questions->whereNotNull('question_id')->pluck('question_code')
             )
     )->toBeEmpty();
 });
