@@ -27,7 +27,7 @@ flowchart LR
 | weather_records | One unique location/date row; daily maximum/minimum °C, precipitation mm, maximum wind/gust km/h, weather code; nullable missing measurements |
 | questions | Code, category, difficulty, active flag, historical variable/constraints, scenario, explanation and source |
 | question_choices | Four choices per question, one correct flag and authored closeness rating |
-| quiz_attempts | UUID, guest ownership token, locality, status, score, start/completion timestamps |
+| quiz_attempts | UUID, guest ownership token, locality, mode (`solo` for Mixed, `current` for Current Weather), status, score, start/completion timestamps |
 | quiz_attempt_questions | Ordered immutable scenario/choices, correct/selected index, private point map and weather snapshot; nullable template reference for current questions |
 | sessions, cache, jobs | Laravel session storage, cached API lists and background processing |
 
@@ -37,13 +37,14 @@ No sign-up or collection of a player's precise GPS location is required.
 
 ## Quiz algorithm
 
-1. Validate a Cagayan locality and usable historical records.
-2. Analyze historical frequencies and render eligible dated templates from 2021–2025.
+1. Validate the quiz mode and a Cagayan locality.
+2. For Mixed, analyze historical frequencies and render eligible dated templates from 2021–2025.
 3. Prefer unseen questions. Target two easy, three medium and two hard historical
    questions, filling from available questions when a level is exhausted.
 4. Request the latest modeled weather once for the selected locality. Reject stale,
    incomplete, invalid-unit or failed responses; preserve the unfinished game on failure.
-5. Append three current-weather questions. Randomize choice positions.
+5. Append three current-weather questions for Mixed, or generate all ten from
+   the same update for Current Weather. Randomize choice positions.
 6. Calculate numerical closeness by absolute error; use authored conceptual credit
    ratings otherwise. Assign distinct random points while preserving closeness order.
 7. Save all ten snapshots and point maps atomically. Never reroll them on resume.

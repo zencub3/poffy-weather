@@ -11,6 +11,10 @@ class QuizAttempt extends Model
 {
     use HasFactory;
 
+    public const MODE_MIXED = 'solo';
+
+    public const MODE_CURRENT = 'current';
+
     protected $fillable = [
         'uuid',
         'player_token',

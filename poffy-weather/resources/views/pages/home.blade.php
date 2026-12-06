@@ -1,6 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
+    @php
+        $archiveAvailable = $locations->contains('has_archive', true);
+        $selectedMode = $archiveAvailable ? old('mode', 'solo') : 'current';
+    @endphp
     <section class="hero" aria-labelledby="hero-title">
         <div class="console-bar">
             <p class="hero-place"><x-weather-icon name="pin" /> Cagayan, Philippines</p>
@@ -18,6 +22,22 @@
             <div class="play-panel" id="play">
                 <form method="POST" action="{{ route('quiz.start') }}" class="start-form">
                     @csrf
+                    <fieldset class="quiz-modes">
+                        <legend>Quiz mode</legend>
+                        <label class="mode-option">
+                            <input type="radio" name="mode" value="solo" @checked($selectedMode !== 'current')
+                                @disabled(! $archiveAvailable)>
+                            <span><strong>Mixed</strong><small>7 historical + 3 current</small></span>
+                        </label>
+                        <label class="mode-option">
+                            <input type="radio" name="mode" value="current" @checked($selectedMode === 'current')
+                                @disabled($locations->isEmpty())>
+                            <span><strong>Current Weather</strong><small>10 from the latest update</small></span>
+                        </label>
+                    </fieldset>
+                    @error('mode')
+                        <p class="notice error" role="alert">{{ $message }}</p>
+                    @enderror
                     <label for="location">City or municipality</label>
                     <div class="start-controls">
                         <div class="location-picker">
@@ -28,7 +48,7 @@
                                 @disabled($locations->isEmpty())>
                                 <option value="">Choose your locality</option>
                                 @foreach ($locations as $location)
-                                    <option value="{{ $location->id }}" @selected((string) old('location_id') === (string) $location->id)>{{ $location->name }}</option>
+                                    <option value="{{ $location->id }}" @selected((string) old('location_id') === (string) $location->id)>{{ $location->name }}{{ $archiveAvailable && ! $location->has_archive ? ' (current only)' : '' }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -38,7 +58,7 @@
                         </button>
                     </div>
                     @if ($locations->isEmpty())
-                        <p class="hint" id="location-help">No localities have historical weather data loaded yet.</p>
+                        <p class="hint" id="location-help">No localities have weather coordinates loaded yet.</p>
                     @endif
                     @error('location_id')
                         <p class="notice error" id="location-error" role="alert">{{ $message }}</p>
@@ -64,14 +84,14 @@
                 fetchpriority="high">
         </div>
 
-        <dl class="round-facts" aria-label="Quiz at a glance">
+        <dl class="round-facts" aria-label="Weather sources and coverage">
             <div>
                 <span class="fact-icon"><x-weather-icon name="calendar" /></span>
-                <dt>From the archive</dt><dd>7 questions</dd>
+                <dt>Historical data</dt><dd>2021–2025 archive</dd>
             </div>
             <div>
                 <span class="fact-icon"><x-weather-icon name="sun" /></span>
-                <dt>Latest weather</dt><dd>3 questions</dd>
+                <dt>Current data</dt><dd>Open-Meteo</dd>
             </div>
             <div>
                 <span class="fact-icon"><x-weather-icon name="pin" /></span>

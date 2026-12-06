@@ -219,8 +219,8 @@ test('score thresholds award the expected cat ranks', function (int $score, stri
 test('localities without archive records cannot start a practice fallback', function () {
     $this->location->weatherRecords()->delete();
     $this->get(route('home'))->assertOk()
-        ->assertSeeText('No localities have historical weather data loaded yet.')
-        ->assertDontSee('<option value="'.$this->location->id.'"', false);
+        ->assertSeeText('Current Weather')
+        ->assertSee('<option value="'.$this->location->id.'"', false);
     $this->from(route('home'))->post(route('quiz.start'), ['location_id' => $this->location->id])
         ->assertRedirect(route('home'))->assertSessionHasErrors('location_id');
     $this->assertDatabaseCount('quiz_attempts', 0);

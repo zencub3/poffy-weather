@@ -11,7 +11,7 @@
                     @class(['upside-cat' => $rank === 'Curious Kitten', 'guardian-cat' => $rank === 'Weather Guardian', 'explorer-cat' => $rank === 'Weather Explorer'])>
             </div>
             <div class="result-content">
-                <p class="eyebrow">{{ $attempt->location->name }} · Quiz complete</p>
+                <p class="eyebrow">{{ $attempt->location->name }} · {{ $attempt->mode === \App\Models\QuizAttempt::MODE_CURRENT ? 'Current Weather complete' : 'Quiz complete' }}</p>
                 <h1 id="result-title">{{ $rank }}</h1>
                 <p class="result-feedback">{{ $attempt->score === 100 ? 'Perfect round. You got every answer exactly right.' : $rankProfile['caption'] }}</p>
 

@@ -7,7 +7,7 @@
 | PSGC | `https://psgc.cloud/api/municipalities` and `/cities`; select Cagayan prefix `02015`, deduplicate codes and sort names | Validated list cached for 24 hours; timeouts, retries and response validation; bundled locality seed permits local setup |
 | Geocoding | Open-Meteo geocoding search; match Philippine Cagayan locations and valid coordinates | Interactive `locations:map` reviews candidates before saving; never overwrite verified coordinates automatically |
 | Historical weather | `https://archive-api.open-meteo.com/v1/archive`; daily values, Asia/Manila, °C / mm / km/h, 2021–2025 | Validate complete dates and field lengths; store unique location/date rows atomically; sync skips complete localities unless `--force` |
-| Current weather | `https://api.open-meteo.com/v1/forecast`; current air/apparent temperature, humidity and wind | New request per play; timestamp and units validated; frozen round snapshot prevents refresh changes; failures return a retry message |
+| Current weather | `https://api.open-meteo.com/v1/forecast`; air/apparent temperature, humidity and wind speed for Mixed. Current Weather also requests dew point, cloud cover, gusts, precipitation, sea-level pressure, visibility, and wind direction | New request per play; timestamp and units validated; frozen round snapshot prevents refresh changes; failures return a retry message |
 
 Sources: [Open-Meteo archive](https://open-meteo.com/en/docs/historical-weather-api),
 [Open-Meteo current](https://open-meteo.com/en/docs), [PSGC API](https://psgc.cloud/api).

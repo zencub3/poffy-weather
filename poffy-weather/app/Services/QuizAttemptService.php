@@ -6,6 +6,7 @@ use App\Models\Location;
 use App\Models\Question;
 use App\Models\QuizAttempt;
 use App\Models\QuizAttemptQuestion;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -53,17 +54,13 @@ class QuizAttemptService
     public function start(
         Location $location,
         string $playerToken,
-        bool $includeDrafts = false
+        bool $includeDrafts = false,
+        string $mode = QuizAttempt::MODE_MIXED,
     ): QuizAttempt {
-        $history = $this->questionHistory(
-            $playerToken
-        );
-
-        $generated = $this->generator->generateForAttempt(
-            $location,
-            $history,
-            $includeDrafts
-        );
+        // Resolve external data before replacing any saved round or opening a write transaction.
+        $generated = $mode === QuizAttempt::MODE_CURRENT
+            ? $this->currentWeather->generate($location, currentOnly: true)
+            : $this->mixedQuestions($location, $playerToken, $includeDrafts);
 
         if ($generated->count() !== 10) {
             throw new RuntimeException(
@@ -71,30 +68,17 @@ class QuizAttemptService
             );
         }
 
-        // Resolve external data before replacing any saved round or opening a write transaction.
-        $currentQuestions = $this->currentWeather->generate($location);
-        $candidates = $generated->sortBy(fn ($item) => in_array($item['id'], $history, true) ? 1 : 0)->values();
-        $unseen = $candidates->whereNotIn('id', $history);
-        if ($unseen->count() >= 7) {
-            $candidates = $unseen->values();
-        }
-        $historical = collect();
-        foreach (['easy' => 2, 'medium' => 3, 'hard' => 2] as $difficulty => $target) {
-            $historical = $historical->concat($candidates->where('difficulty', $difficulty)->take($target));
-        }
-        $historical = $historical->concat($candidates->whereNotIn('id', $historical->pluck('id')->all())->take(7 - $historical->count()));
-        $generated = $historical->shuffle()->values()->concat($currentQuestions)->values();
-
         return DB::transaction(function () use (
             $location,
             $playerToken,
-            $generated
+            $generated,
+            $mode,
         ) {
             QuizAttempt::where(
                 'player_token',
                 $playerToken
             )
-                ->where('mode', 'solo')
+                ->whereIn('mode', [QuizAttempt::MODE_MIXED, QuizAttempt::MODE_CURRENT])
                 ->where('status', 'in_progress')
                 ->update([
                     'status' => 'abandoned',
@@ -104,7 +88,7 @@ class QuizAttemptService
                 'uuid' => (string) Str::uuid(),
                 'player_token' => $playerToken,
                 'location_id' => $location->id,
-                'mode' => 'solo',
+                'mode' => $mode,
                 'status' => 'in_progress',
                 'total_questions' => 10,
                 'correct_answers' => 0,
@@ -204,6 +188,27 @@ class QuizAttemptService
         });
     }
 
+    private function mixedQuestions(Location $location, string $playerToken, bool $includeDrafts): Collection
+    {
+        $history = $this->questionHistory($playerToken);
+        $generated = $this->generator->generateForAttempt($location, $history, $includeDrafts);
+        $candidates = $generated->sortBy(fn ($item) => in_array($item['id'], $history, true) ? 1 : 0)->values();
+        $unseen = $candidates->whereNotIn('id', $history);
+
+        if ($unseen->count() >= 7) {
+            $candidates = $unseen->values();
+        }
+
+        $historical = collect();
+        foreach (['easy' => 2, 'medium' => 3, 'hard' => 2] as $difficulty => $target) {
+            $historical = $historical->concat($candidates->where('difficulty', $difficulty)->take($target));
+        }
+
+        $historical = $historical->concat($candidates->whereNotIn('id', $historical->pluck('id')->all())->take(7 - $historical->count()));
+
+        return $historical->shuffle()->concat($this->currentWeather->generate($location))->values();
+    }
+
     public function findOwnedAttempt(
         string $uuid,
         string $playerToken
@@ -221,7 +226,7 @@ class QuizAttemptService
         return QuizAttempt::query()
             ->where('started_at', '>=', now('Asia/Manila')->startOfDay()->utc())
             ->where('player_token', $playerToken)
-            ->where('mode', 'solo')
+            ->whereIn('mode', [QuizAttempt::MODE_MIXED, QuizAttempt::MODE_CURRENT])
             ->where('status', 'in_progress')
             ->latest('id')
             ->with('questions')

@@ -32,9 +32,14 @@ class QuizController extends Controller
             ->first();
 
         return response()->view('pages.home', [
-            'locations' => Location::query()->whereHas('weatherRecords', fn ($query) => $query
-                ->whereBetween('date', [WeatherAnalysisService::START_DATE, WeatherAnalysisService::END_DATE]))
-                ->orderBy('name')->get(['id', 'name']),
+            'locations' => Location::query()
+                ->select(['id', 'name'])
+                ->where('province', 'Cagayan')
+                ->whereBetween('latitude', [-90, 90])
+                ->whereBetween('longitude', [-180, 180])
+                ->withExists(['weatherRecords as has_archive' => fn ($query) => $query
+                    ->whereBetween('date', [WeatherAnalysisService::START_DATE, WeatherAnalysisService::END_DATE])])
+                ->orderBy('name')->get(),
             'currentAttempt' => $this->attempts->currentAttempt($this->attempts->playerToken()),
             'draftsAllowed' => $this->draftsAllowed(),
             'coverage' => $coverage,
@@ -43,9 +48,16 @@ class QuizController extends Controller
 
     public function start(Request $request): RedirectResponse
     {
-        $data = $request->validate(['location_id' => ['required', 'integer', Rule::exists('locations', 'id')->where('province', 'Cagayan')]]);
+        $data = $request->validate([
+            'location_id' => ['required', 'integer', Rule::exists('locations', 'id')->where('province', 'Cagayan')],
+            'mode' => ['sometimes', 'required', Rule::in([QuizAttempt::MODE_MIXED, QuizAttempt::MODE_CURRENT])],
+        ]);
 
-        return $this->startAt(Location::findOrFail($data['location_id']), 'home');
+        return $this->startAt(
+            Location::findOrFail($data['location_id']),
+            $data['mode'] ?? QuizAttempt::MODE_MIXED,
+            'home',
+        );
     }
 
     public function show(string $uuid): Response|RedirectResponse
@@ -77,6 +89,7 @@ class QuizController extends Controller
             'answered' => $attempt->questions->whereNotNull('answered_at')->count(),
             'question' => $question->only(['id', 'category', 'difficulty', 'scenario', 'choices']),
             'section' => $question->weather_context['kind'] ?? 'historical',
+            'currentOnly' => $attempt->mode === QuizAttempt::MODE_CURRENT,
         ])->header('Cache-Control', 'private, no-store');
     }
 
@@ -117,7 +130,7 @@ class QuizController extends Controller
             return to_route('quiz.show', $uuid);
         }
 
-        return $this->startAt($attempt->location, 'quiz.results', ['uuid' => $uuid]);
+        return $this->startAt($attempt->location, $attempt->mode, 'quiz.results', ['uuid' => $uuid]);
     }
 
     private function ownedAttempt(string $uuid): QuizAttempt
@@ -128,17 +141,18 @@ class QuizController extends Controller
         return $this->attempts->findOwnedAttempt($uuid, $token);
     }
 
-    private function startAt(Location $location, string $returnRoute, array $parameters = []): RedirectResponse
+    private function startAt(Location $location, string $mode, string $returnRoute, array $parameters = []): RedirectResponse
     {
+        $input = ['location_id' => $location->id, 'mode' => $mode];
+
         try {
-            $attempt = $this->attempts->start($location, $this->attempts->playerToken(), $this->draftsAllowed());
+            $attempt = $this->attempts->start($location, $this->attempts->playerToken(), $this->draftsAllowed(), $mode);
         } catch (CurrentWeatherUnavailable $exception) {
-            return to_route($returnRoute, $parameters)->withInput(['location_id' => $location->id])
+            return to_route($returnRoute, $parameters)->withInput($input)
                 ->withErrors(['location_id' => $exception->getMessage()]);
         } catch (InsufficientQuizQuestions) {
-            return to_route($returnRoute, $parameters)
-                ->withInput(['location_id' => $location->id])
-                ->withErrors(['location_id' => 'This locality does not yet have enough historical weather data for a ten-question round. Choose another locality or try again after its data is loaded.']);
+            return to_route($returnRoute, $parameters)->withInput($input)
+                ->withErrors(['location_id' => 'This locality needs more historical weather data for a mixed round. Try Current Weather here or choose another locality.']);
         }
 
         return to_route('quiz.show', $attempt->uuid, 303);

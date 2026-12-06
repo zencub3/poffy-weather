@@ -10,7 +10,7 @@
             <header class="game-header">
                 <div>
                     <p class="eyebrow game-place"><x-weather-icon name="pin" /> {{ $municipality }}</p>
-                    <h1 id="quiz-title">{{ $section === 'current' ? 'Latest weather' : 'Historical weather' }}</h1>
+                    <h1 id="quiz-title">{{ $currentOnly ? 'Current Weather' : ($section === 'current' ? 'Latest weather' : 'Historical weather') }}</h1>
                 </div>
                 <p class="counter">Question {{ $position }} of {{ $total }}</p>
                 <progress class="progress" value="{{ $answered }}" max="{{ $total }}" aria-label="{{ $answered }} of {{ $total }} questions answered"></progress>

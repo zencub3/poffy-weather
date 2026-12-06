@@ -56,9 +56,10 @@ The database is ignored by Git; each collaborator runs the import locally.
 
 Open the configured `APP_URL`, choose a locality, and start a new quiz. This
 fresh clone uses http://127.0.0.1:8002 with Vite on port 5174 in its local `.env`.
-Each round has seven historical questions followed by three latest-weather questions. Only localities with archived records are listed. A locality must have enough
-usable records to render ten different templates. Missing historical data
-produces an availability message; static practice questions are never substituted.
+**Mixed** has seven historical questions followed by three current-weather
+questions. It needs enough usable archive records to render ten different
+historical templates. **Current Weather** uses one fresh Open-Meteo update for
+all ten questions and works for any listed locality with mapped coordinates.
 
 Seven questions are selected from 16 active historical templates covering temperature, rainfall,
 wind, and interpretation of historical evidence. Questions include actual dates
@@ -171,11 +172,12 @@ and pull requests.
 ## Latest-weather section and points
 
 Starting or replaying a round requests the latest modeled weather for the selected
-locality from [Open-Meteo](https://open-meteo.com/en/docs). Questions 8–10 use
-that timestamped update: apparent minus air temperature, humidity percentage-point
-difference, and wind-speed unit conversion. The supplied values and conversion
-factor are shown in the question. The API may return the same update during its
-refresh interval; a new play always makes a new request.
+locality from [Open-Meteo](https://open-meteo.com/en/docs). Mixed uses that
+timestamped update for three questions. Current Weather also uses it for
+questions on dew point, cloud cover, gusts, precipitation, pressure, visibility,
+and wind direction. Prompts provide the relevant estimates and conversion
+factors. A replay keeps the same mode and location and requests a new update.
+Open-Meteo can return the same values within its refresh interval.
 
 Current data must have the expected units and a recent Asia/Manila timestamp.
 An unavailable, incomplete, or stale response gives a retry message and preserves

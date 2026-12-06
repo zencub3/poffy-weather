@@ -32,7 +32,7 @@ body { background: var(--paper); color: var(--ink); font: 1rem/1.55 'Instrument 
 h1, h2, h3 { color: var(--ink); font-weight: 700; line-height: 1.1; }
 p { color: var(--muted); }
 a, button, select, summary { touch-action: manipulation; }
-a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible {
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible, .mode-option input:focus-visible {
     outline: 3px solid var(--indigo);
     outline-offset: 4px;
 }
@@ -120,7 +120,31 @@ svg { flex-shrink: 0; }
     clip-path: polygon(0 0, 25% 0, 25% 15%, 50% 15%, 50% 30%, 75% 30%, 75% 44%, 100% 44%, 100% 58%, 75% 58%, 75% 72%, 50% 72%, 50% 86%, 25% 86%, 25% 100%, 0 100%);
 }
 .start-form { display: grid; gap: .45rem; }
-.start-form label { font-size: .85rem; font-weight: 700; }
+.start-form label, .quiz-modes legend { font-size: .85rem; font-weight: 700; }
+.quiz-modes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    margin-bottom: .35rem;
+}
+.quiz-modes legend { margin-bottom: .4rem; }
+.mode-option {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 3.25rem;
+    padding: .45rem .55rem;
+    border: 1px solid var(--control-line);
+    border-radius: .35rem;
+    background: var(--surface);
+    line-height: 1.25;
+    cursor: pointer;
+}
+.mode-option:has(input:checked) { border-color: var(--indigo); box-shadow: inset 0 0 0 1px var(--indigo); }
+.mode-option:has(input:disabled) { color: var(--muted); cursor: default; }
+.mode-option input { flex: none; accent-color: var(--indigo); }
+.mode-option strong, .mode-option small { display: block; }
+.mode-option small { margin-top: .15rem; font-size: .75rem; font-weight: 400; color: var(--muted); }
 .start-controls { display: grid; gap: .65rem; }
 .location-picker { position: relative; min-width: 0; }
 .location-picker::after {
