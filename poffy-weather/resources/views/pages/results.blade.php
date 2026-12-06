@@ -3,67 +3,87 @@
 @section('title', 'Quiz results')
 
 @section('content')
-    <div class="game-shell">
-        <section class="card result-card" aria-labelledby="result-title">
-            <div class="earned-portrait"><img src="{{ asset('images/ranks/'.$rankProfile['image']) }}" alt="Your {{ $rank }} cat" width="400" height="400" @class(['upside-cat' => $rank === 'Curious Kitten'])></div>
-            <p class="eyebrow">{{ $rankProfile['caption'] }}</p>
-            <p class="eyebrow">{{ $attempt->location->name }} · Quiz complete</p>
-            <h1 id="result-title">{{ $rank }}</h1>
-            <p class="result-feedback">
-                @if ($attempt->score === 100)
-                    A perfect round! Keep putting your weather wisdom into practice.
-                @else
-                    Every round builds your preparedness. Review your answers to see what you can take into the next one.
-                @endif
-            </p>
+    <div class="results-shell">
+        <section @class(['result-card', 'result-rare' => $attempt->score === 100]) aria-labelledby="result-title">
+            <div class="earned-portrait">
+                <img src="{{ asset('images/ranks/'.pathinfo($rankProfile['image'], PATHINFO_FILENAME).'.webp') }}"
+                    alt="{{ $rank }} cat portrait" width="480" height="480" fetchpriority="high"
+                    @class(['upside-cat' => $rank === 'Curious Kitten', 'guardian-cat' => $rank === 'Weather Guardian', 'explorer-cat' => $rank === 'Weather Explorer'])>
+            </div>
+            <div class="result-content">
+                <p class="eyebrow">{{ $attempt->location->name }} · Quiz complete</p>
+                <h1 id="result-title">{{ $rank }}</h1>
+                <p class="result-feedback">{{ $attempt->score === 100 ? 'Perfect round. You got every answer exactly right.' : $rankProfile['caption'] }}</p>
 
-            <dl class="result-stats">
-                <div><dt>Accuracy</dt><dd>{{ (int) round($attempt->correct_answers * 100 / $attempt->total_questions) }}%</dd></div>
-                <div><dt>Closeness score</dt><dd>{{ $attempt->score }} / 100</dd></div>
-                <div><dt>Total points</dt><dd>{{ $attempt->earnedPoints() }} / {{ $attempt->possiblePoints() }}</dd></div>
-                <div><dt>Correct</dt><dd>{{ $attempt->correct_answers }}</dd></div>
-                <div><dt>Incorrect</dt><dd>{{ $attempt->total_questions - $attempt->correct_answers }}</dd></div>
-            </dl>
+                <dl class="result-stats">
+                    <div><dt>Closeness score</dt><dd>{{ $attempt->score }} / 100</dd></div>
+                    <div><dt>Accuracy</dt><dd>{{ (int) round($attempt->correct_answers * 100 / $attempt->total_questions) }}%</dd><p>{{ $attempt->correct_answers }} of {{ $attempt->total_questions }} exact</p></div>
+                    <div><dt>Total points</dt><dd>{{ $attempt->earnedPoints() }} / {{ $attempt->possiblePoints() }}</dd></div>
+                </dl>
 
-            @error('location_id')
-                <p class="notice error" role="alert">{{ $message }}</p>
-            @enderror
-            <div class="result-actions">
-                <form method="POST" action="{{ route('quiz.replay', $attempt->uuid) }}">
-                    @csrf
-                    <button class="button button-primary" type="submit">Play Again</button>
-                </form>
-                <a class="button button-secondary" href="{{ route('home') }}#location">Choose Another Municipality</a>
+                @error('location_id')
+                    <p class="notice error" role="alert">{{ $message }}</p>
+                @enderror
+
+                <div class="result-actions">
+                    <form method="POST" action="{{ route('quiz.replay', $attempt->uuid) }}">
+                        @csrf
+                        <button class="button button-primary" type="submit">Play Again <x-weather-icon name="arrow" /></button>
+                    </form>
+                    <a class="button button-secondary" href="{{ route('home') }}#location">Choose Another Municipality</a>
+                </div>
             </div>
         </section>
 
         @if (count($funFacts))
-        <section class="fun-facts" aria-labelledby="fun-facts-title"><p class="eyebrow">Your locality, in the archive</p><h2 id="fun-facts-title">A few things the skies remember.</h2>
-            <div class="fun-fact-grid">@foreach ($funFacts as $fact)
-            <article class="card fact-card"><p>{{ $fact['title'] }}</p><h3>{{ $fact['value'] }} <span>{{ $fact['unit'] }}</span></h3><p>{{ $fact['location'] }} · {{ $fact['date'] }}</p><a href="{{ $fact['source'] }}" target="_blank" rel="noopener noreferrer">Open-Meteo archive ↗</a></article>
-            @endforeach</div><p class="hint">Extremes within the loaded 2021–2025 records; ties show the earliest date. Modeled estimates do not confirm disaster impacts.</p>
-        </section>
+            <section class="fun-facts" aria-labelledby="fun-facts-title">
+                <div class="section-heading">
+                    <h2 id="fun-facts-title">From the {{ $attempt->location->name }} archive</h2>
+                    <p>Modeled extremes in the loaded 2021–2025 records. Ties show the earliest date.</p>
+                </div>
+                <div class="fun-fact-grid">
+                    @foreach ($funFacts as $fact)
+                        <article class="fact-card">
+                            <h3>{{ $fact['title'] }}</h3>
+                            <p class="fact-value">{{ $fact['value'] }} <span>{{ $fact['unit'] }}</span></p>
+                            <p>{{ $fact['date'] }}</p>
+                            <a href="{{ $fact['source'] }}" target="_blank" rel="noopener noreferrer">Open-Meteo archive <span aria-hidden="true">↗</span></a>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
         @endif
+
         <section class="review" aria-labelledby="review-title">
-            <h2 id="review-title">Review your answers</h2>
+            <div class="section-heading"><h2 id="review-title">Review your answers</h2></div>
             <ol class="review-list">
                 @foreach ($attempt->questions as $question)
-                    <li class="card review-item">
-                        <div class="tags">
-                            <span class="badge badge-neutral">Question {{ $question->position }}</span>
-                            <span class="badge badge-neutral">{{ ($question->weather_context['kind'] ?? 'historical') === 'current' ? 'Latest weather' : 'Historical weather' }}</span>
-                            <span @class(['badge', 'is-correct' => $question->is_correct, 'is-incorrect' => !$question->is_correct])>{{ $question->is_correct ? 'Correct' : 'Incorrect' }}</span>
-                        </div>
-                        <h3>{{ $question->scenario }}</h3>
-                        <dl class="review-answers">
-                            <div><dt>Your answer</dt><dd>{{ $question->choices[$question->selected_choice_index] }}</dd></div>
-                            <div><dt>Correct answer</dt><dd>{{ $question->choices[$question->correct_choice_index] }}</dd></div>
-                        </dl>
-                        <p>{{ $question->explanation }}</p>
-                        <p>{{ $question->pointsForChoice($question->selected_choice_index) }} / {{ $question->maximumPoints() }} points earned</p>
-                        @if ($question->source_url)
-                            <a href="{{ $question->source_url }}" target="_blank" rel="noopener noreferrer">Weather data source</a>
-                        @endif
+                    <li>
+                        <details class="review-item" @if ($loop->first) open @endif>
+                            <summary>
+                                <span class="review-number" aria-label="Question {{ $question->position }}">{{ $question->position }}</span>
+                                <span class="review-question">
+                                    <span class="review-kind">{{ ($question->weather_context['kind'] ?? 'historical') === 'current' ? 'Latest weather' : 'Historical weather' }}</span>
+                                    <span>{{ $question->scenario }}</span>
+                                </span>
+                                <span @class(['review-status', 'is-correct' => $question->is_correct, 'is-incorrect' => !$question->is_correct])>
+                                    {{ $question->is_correct ? 'Correct' : 'Incorrect' }}
+                                </span>
+                            </summary>
+                            <div class="review-body">
+                                <dl class="review-answers">
+                                    <div><dt>Your answer</dt><dd>{{ $question->choices[$question->selected_choice_index] }}</dd></div>
+                                    <div><dt>Correct answer</dt><dd>{{ $question->choices[$question->correct_choice_index] }}</dd></div>
+                                </dl>
+                                <p>{{ $question->explanation }}</p>
+                                <div class="review-foot">
+                                    <strong>{{ $question->pointsForChoice($question->selected_choice_index) }} / {{ $question->maximumPoints() }} points earned</strong>
+                                    @if ($question->source_url)
+                                        <a href="{{ $question->source_url }}" target="_blank" rel="noopener noreferrer">Weather data source <span aria-hidden="true">↗</span></a>
+                                    @endif
+                                </div>
+                            </div>
+                        </details>
                     </li>
                 @endforeach
             </ol>

@@ -34,7 +34,7 @@ test('the homepage loads localities and resumes the current guest quiz', functio
     $this->get(route('home'))->assertOk()
         ->assertSee('Small paws.')
         ->assertSee('Aparri')
-        ->assertSee('Coming Soon')
+        ->assertSee('Meet the ranks')
         ->assertDontSee('Continue Previous Quiz');
 
     $this->from(route('home'))->post(route('quiz.start'), ['location_id' => 999])
