@@ -2,10 +2,14 @@
 
 @section('content')
     <section class="hero" aria-labelledby="hero-title">
+        <div class="console-bar">
+            <p class="hero-place"><x-weather-icon name="pin" /> Cagayan, Philippines</p>
+            <span class="console-mode"><span aria-hidden="true"></span> Solo quiz</span>
+        </div>
         <div class="hero-content">
-            <p class="eyebrow hero-place"><x-weather-icon name="pin" /> Cagayan, Philippines</p>
-            <h1 id="hero-title">Small paws.<br><em>Big weather</em><br> wisdom.</h1>
-            <p class="hero-description">Play ten questions about your locality’s weather, then see which cat rank you earn.</p>
+            <p class="hero-kicker">Small paws. Big weather wisdom.</p>
+            <h1 id="hero-title">Poffy<span aria-hidden="true">.</span></h1>
+            <p class="hero-description">Take on Cagayan’s weather quiz. Answer ten questions and earn your cat rank.</p>
 
             @if (session('notice'))
                 <p class="notice" role="status">{{ session('notice') }}</p>
@@ -16,18 +20,21 @@
                     @csrf
                     <label for="location">City or municipality</label>
                     <div class="start-controls">
-                        <select id="location" name="location_id" required
-                            @if ($errors->has('location_id')) aria-invalid="true" aria-describedby="location-error"
-                            @elseif ($locations->isEmpty()) aria-describedby="location-help"
-                            @endif
-                            @disabled($locations->isEmpty())>
-                            <option value="">Choose your locality</option>
-                            @foreach ($locations as $location)
-                                <option value="{{ $location->id }}" @selected((string) old('location_id') === (string) $location->id)>{{ $location->name }}</option>
-                            @endforeach
-                        </select>
+                        <div class="location-picker">
+                            <select id="location" name="location_id" required
+                                @if ($errors->has('location_id')) aria-invalid="true" aria-describedby="location-error"
+                                @elseif ($locations->isEmpty()) aria-describedby="location-help"
+                                @endif
+                                @disabled($locations->isEmpty())>
+                                <option value="">Choose your locality</option>
+                                @foreach ($locations as $location)
+                                    <option value="{{ $location->id }}" @selected((string) old('location_id') === (string) $location->id)>{{ $location->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                         <button class="button button-primary" type="submit" @disabled($locations->isEmpty())>
-                            Start Quiz <x-weather-icon name="arrow" />
+                            <span class="play-symbol" aria-hidden="true"></span>
+                            Start Quiz
                         </button>
                     </div>
                     @if ($locations->isEmpty())
@@ -51,30 +58,27 @@
             </div>
         </div>
 
-        <figure class="hero-portrait">
-            <img src="{{ asset('images/ranks/weather-guardian.webp') }}"
-                alt="Black-and-white cat with a green toy on its back" width="960" height="1280" fetchpriority="high">
-            <figcaption>
-                <span class="portrait-icon"><x-weather-icon name="paw" /></span>
-                <span><strong>Weather Guardian</strong><span>Closeness score of 80 or higher</span></span>
-            </figcaption>
-        </figure>
-    </section>
+        <div class="mascot-screen">
+            <img src="{{ asset('images/brand/poffy-pixel.webp') }}"
+                alt="Poffy, a pixel-art tuxedo cat in a lavender cloud" width="512" height="512"
+                fetchpriority="high">
+        </div>
 
-    <dl class="round-facts" aria-label="Quiz at a glance">
-        <div>
-            <span class="fact-icon"><x-weather-icon name="calendar" /></span>
-            <dt>From the archive</dt><dd>7 questions</dd>
-        </div>
-        <div>
-            <span class="fact-icon"><x-weather-icon name="sun" /></span>
-            <dt>From the latest update</dt><dd>3 questions</dd>
-        </div>
-        <div>
-            <span class="fact-icon"><x-weather-icon name="pin" /></span>
-            <dt>Choose your locality</dt><dd>{{ $locations->count() }} in Cagayan</dd>
-        </div>
-    </dl>
+        <dl class="round-facts" aria-label="Quiz at a glance">
+            <div>
+                <span class="fact-icon"><x-weather-icon name="calendar" /></span>
+                <dt>From the archive</dt><dd>7 questions</dd>
+            </div>
+            <div>
+                <span class="fact-icon"><x-weather-icon name="sun" /></span>
+                <dt>Latest weather</dt><dd>3 questions</dd>
+            </div>
+            <div>
+                <span class="fact-icon"><x-weather-icon name="pin" /></span>
+                <dt>Cagayan localities</dt><dd>{{ $locations->count() }} available</dd>
+            </div>
+        </dl>
+    </section>
 
     <x-rank-gallery />
 
